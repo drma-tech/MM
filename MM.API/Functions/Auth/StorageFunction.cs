@@ -1,7 +1,6 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using MM.API.Core.AI;
-using MM.API.Core.Auth;
 using MM.Common.Core.Types;
 using MM.Common.Models.Profile;
 using MM.Common.Models.Safety;
@@ -80,7 +79,7 @@ public class StorageFunction(CosmosMainRepository repoGen, CosmosSafetyRepositor
 
         using var stream2 = new MemoryStream(request.Buffer);
 
-        await storageHelper.UploadPhoto(request.PhotoType, stream2, photoId, userId, cancellationToken);
+        await storageHelper.UploadPhoto(request.PhotoType, stream2, photoId, cancellationToken);
 
         profile.UpdatePhoto(profile.Gallery);
 
