@@ -1,9 +1,17 @@
 ﻿using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
+using Azure.Storage.Sas;
 using Microsoft.Extensions.Configuration;
 using static MM.Common.Core.Helper.ImageHelper;
 
 namespace MM.API.Core;
+
+public enum PhotoUrlAccessType
+{
+    Owner,
+    Match,
+    PublicList,
+}
 
 public class StorageHelper(IConfiguration configuration)
 {
@@ -19,6 +27,35 @@ public class StorageHelper(IConfiguration configuration)
         var headers = new BlobHttpHeaders { ContentType = "image/jpeg" };
 
         await client.UploadAsync(stream, headers, cancellationToken: cancellationToken);
+    }
+
+    public Uri GeneratePhotoUrl(PhotoType type, string photoId, PhotoUrlAccessType accessType)
+    {
+        if (string.IsNullOrWhiteSpace(photoId))
+            throw new ArgumentException("Photo ID is required.", nameof(photoId));
+
+        var expiresOn = accessType switch
+        {
+            PhotoUrlAccessType.Owner or PhotoUrlAccessType.Match => DateTimeOffset.UtcNow.AddHours(1),
+            PhotoUrlAccessType.PublicList => DateTimeOffset.UtcNow.AddDays(1),
+            _ => throw new ArgumentOutOfRangeException(nameof(accessType)),
+        };
+
+        var container = new BlobContainerClient(Configuration.GetValue<string>(BlobConnectionString), GetPhotoContainer(type));
+        var blob = container.GetBlobClient(photoId);
+
+        var sasBuilder = new BlobSasBuilder
+        {
+            BlobContainerName = container.Name,
+            BlobName = photoId,
+            Resource = "b",
+            ExpiresOn = expiresOn,
+            Protocol = SasProtocol.Https,
+        };
+
+        sasBuilder.SetPermissions(BlobSasPermissions.Read);
+
+        return blob.GenerateSasUri(sasBuilder);
     }
 
     public async Task DeletePhoto(PhotoType type, string? pictureId, CancellationToken cancellationToken)
