@@ -6,13 +6,6 @@ using static MM.Common.Core.Helper.ImageHelper;
 
 namespace MM.API.Core;
 
-public enum PhotoUrlAccessType
-{
-    Owner,
-    Match,
-    PublicList,
-}
-
 public class StorageHelper(IConfiguration configuration)
 {
     private const string BlobConnectionString = "Azure:BlobConnectionString";
@@ -29,17 +22,9 @@ public class StorageHelper(IConfiguration configuration)
         await client.UploadAsync(stream, headers, cancellationToken: cancellationToken);
     }
 
-    public Uri GeneratePhotoUrl(PhotoType type, string photoId, PhotoUrlAccessType accessType)
+    public Uri GeneratePhotoUrl(PhotoType type, string? photoId, DateTimeOffset expiration)
     {
-        if (string.IsNullOrWhiteSpace(photoId))
-            throw new ArgumentException("Photo ID is required.", nameof(photoId));
-
-        var expiresOn = accessType switch
-        {
-            PhotoUrlAccessType.Owner or PhotoUrlAccessType.Match => DateTimeOffset.UtcNow.AddHours(1),
-            PhotoUrlAccessType.PublicList => DateTimeOffset.UtcNow.AddDays(1),
-            _ => throw new ArgumentOutOfRangeException(nameof(accessType)),
-        };
+        if (photoId.Empty()) throw new ArgumentException("Photo ID is required.", nameof(photoId));
 
         var container = new BlobContainerClient(Configuration.GetValue<string>(BlobConnectionString), GetPhotoContainer(type));
         var blob = container.GetBlobClient(photoId);
@@ -49,7 +34,7 @@ public class StorageHelper(IConfiguration configuration)
             BlobContainerName = container.Name,
             BlobName = photoId,
             Resource = "b",
-            ExpiresOn = expiresOn,
+            ExpiresOn = expiration,
             Protocol = SasProtocol.Https,
         };
 
