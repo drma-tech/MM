@@ -1,7 +1,6 @@
 using FluentValidation;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using MM.API.Core.Auth;
 using MM.Common.Core.Types;
 using MM.Common.Models.Auth;
 using MM.Common.Models.Profile;
