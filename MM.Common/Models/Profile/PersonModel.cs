@@ -12,7 +12,7 @@ public class PersonModel : EqualityBase<PersonModel>
     {
         UserId = profile.Id;
         UserName = profile.NickName;
-        UserPhoto = forceBlindDate ? ImageHelper.GetBlindDate : profile.GetPhoto(ImageHelper.PhotoType.Face, true);
+        UserPhoto = forceBlindDate ? ImageHelper.GetBlindDate : profile.GetPhoto(ImageHelper.PhotoType.Face, live: true);
     }
 
     public string? UserId { get; init; }

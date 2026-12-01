@@ -10,13 +10,19 @@ namespace MM.API.Functions.Auth;
 
 public static class ProfileHelper
 {
-    public static async Task<ProfileModel?> GetProfile(CosmosProfileOffRepository? repoOff, CosmosProfileOnRepository repoOn, string? userId, CancellationToken cancellationToken)
+    public static async Task<ProfileModel?> GetProfile(StorageHelper storageHelper, CosmosProfileOffRepository? repoOff, CosmosProfileOnRepository repoOn, 
+        string? userId, CancellationToken cancellationToken)
     {
         //todo: on second phase, exchange to ON by default
 
         var profile = repoOff != null ? await repoOff.ReadItemAsync<ProfileModel>(new ProfileIdentity(userId), cancellationToken) : null;
 
         profile ??= await repoOn.ReadItemAsync<ProfileModel>(new ProfileIdentity(userId), cancellationToken);
+
+        profile!.GenerateSasTokens(
+            storageHelper.GeneratePhotoToken(ImageHelper.PhotoType.Face, profile?.Gallery?.FaceId, DateTimeOffset.UtcNow.AddDays(1)),
+            storageHelper.GeneratePhotoToken(ImageHelper.PhotoType.Body, profile?.Gallery?.BodyId, DateTimeOffset.UtcNow.AddDays(1))
+        );
 
         return profile;
     }
@@ -65,7 +71,7 @@ public static class ProfileHelper
     }
 }
 
-public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepository repoOff, CosmosProfileOnRepository repoOn)
+public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepository repoOff, CosmosProfileOnRepository repoOn, StorageHelper storageHelper)
 {
     private readonly CosmosMainRepository _repoGen = repoGen;
 
@@ -92,7 +98,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
         [HttpTrigger(AuthorizationLevel.Function, Method.Get, Route = "profile/get-data")] HttpRequestData req, CancellationToken cancellationToken)
     {
         var userId = await req.GetUserIdAsync();
-        var profile = await ProfileHelper.GetProfile(repoOff, repoOn, userId, cancellationToken);
+        var profile = await ProfileHelper.GetProfile(storageHelper, repoOff, repoOn, userId, cancellationToken);
 
         return await req.CreateResponse(profile, TtlCache.OneDay, isPublic: false, cancellationToken);
     }
@@ -132,7 +138,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
         [HttpTrigger(AuthorizationLevel.Function, Method.Get, Route = "profile/get-view/{id}")] HttpRequestData req, string id, CancellationToken cancellationToken)
     {
         //var userId = await req.GetUserIdAsync(cancellationToken);
-        var profile = await ProfileHelper.GetProfile(null, repoOn, id, cancellationToken);
+        var profile = await ProfileHelper.GetProfile(storageHelper, null, repoOn, id, cancellationToken);
 
         if (profile == null) return null;
 

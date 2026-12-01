@@ -22,7 +22,7 @@ public class StorageHelper(IConfiguration configuration)
         await client.UploadAsync(stream, headers, cancellationToken: cancellationToken);
     }
 
-    public Uri GeneratePhotoUrl(PhotoType type, string? photoId, DateTimeOffset expiration)
+    public string GeneratePhotoToken(PhotoType type, string? photoId, DateTimeOffset expiration)
     {
         if (photoId.Empty()) throw new ArgumentException("Photo ID is required.", nameof(photoId));
 
@@ -40,7 +40,7 @@ public class StorageHelper(IConfiguration configuration)
 
         sasBuilder.SetPermissions(BlobSasPermissions.Read);
 
-        return blob.GenerateSasUri(sasBuilder);
+        return blob.GenerateSasUri(sasBuilder).Query;
     }
 
     public async Task DeletePhoto(PhotoType type, string? pictureId, CancellationToken cancellationToken)

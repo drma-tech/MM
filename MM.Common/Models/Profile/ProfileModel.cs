@@ -83,6 +83,7 @@ public class ProfileModel(string? id) : ProfileDocument(new ProfileIdentity(id))
         if (Gallery.Type == GalleryType.BlindDate) return GetBlindDate;
 
         var picId = Gallery.GetPictureId(type);
+
         if (picId == null)
         {
             if (live)
@@ -93,7 +94,15 @@ public class ProfileModel(string? id) : ProfileDocument(new ProfileIdentity(id))
 
         if (fake) return picId;
 
-        return $"{BlobPath}/{GetPhotoContainer(type)}/{picId}";
+        var sasToken = Gallery.GetSasToken(type);
+        return $"{BlobPath}/{GetPhotoContainer(type)}/{picId}{sasToken}";
+    }
+
+    public void GenerateSasTokens(string? faceSasToken, string? bodySasToken)
+    {
+        if (Gallery == null) return;
+        Gallery.FaceSasToken = faceSasToken;
+        Gallery.BodySasToken = bodySasToken;
     }
 
     public string? GetLocation(LocationType type)

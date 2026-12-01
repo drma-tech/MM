@@ -45,7 +45,7 @@ public static class EventHelper
     }
 }
 
-public class EventFunction(CosmosMainRepository repoGen, CosmosProfileOnRepository repoOn)
+public class EventFunction(StorageHelper storageHelper, CosmosMainRepository repoGen, CosmosProfileOnRepository repoOn)
 {
     [Function("InteractionGet")]
     public async Task<HttpResponseData?> InteractionGet([HttpTrigger(AuthorizationLevel.Function, Method.Get, Route = "interaction/get/{id}")]
@@ -63,7 +63,7 @@ public class EventFunction(CosmosMainRepository repoGen, CosmosProfileOnReposito
         HttpRequestData req, Origin origin, string id, CancellationToken cancellationToken)
     {
         var userId = await req.GetUserIdAsync();
-        var userProfile = await ProfileHelper.GetProfile(null, repoOn, userId, cancellationToken) ??
+        var userProfile = await ProfileHelper.GetProfile(storageHelper, null, repoOn, userId, cancellationToken) ??
                           throw new NotificationException("user not found");
 
         //add like to partner
@@ -77,7 +77,7 @@ public class EventFunction(CosmosMainRepository repoGen, CosmosProfileOnReposito
 
         if (interaction.Status == InteractionStatus.Match)
         {
-            var partnerProfile = await ProfileHelper.GetProfile(null, repoOn, id, cancellationToken) ??
+            var partnerProfile = await ProfileHelper.GetProfile(storageHelper, null, repoOn, id, cancellationToken) ??
                                  throw new NotificationException("user not found");
 
             var userLikes = await repoGen.GetMyLikes(userId, cancellationToken);
