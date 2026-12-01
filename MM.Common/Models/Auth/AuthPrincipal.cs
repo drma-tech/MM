@@ -1,13 +1,10 @@
 using MM.Common.Core.Types;
-using System.ComponentModel.DataAnnotations;
 
 namespace MM.Common.Models.Auth;
 
 public class AuthPrincipal(string? id) : MainDocument(new MainIdentity(MainType.Principal, id))
 {
     public string? UserId { get; set; } = id;
-    public string? DisplayName { get; set; }
-    [DataType(DataType.EmailAddress)] public string? Email { get; set; }
     public string? StripeCustomerId { get; set; }
     public bool PublicProfile { get; set; }
     public int Sparks { get; set; }

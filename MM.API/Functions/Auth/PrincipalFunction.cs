@@ -35,6 +35,7 @@ public class PrincipalFunction(CosmosMainRepository repo, CosmosSafetyRepository
 
         var userId = await req.GetUserIdAsync();
         var email = await req.GetUserEmailAsync();
+        var displayName = await req.GetDisplayNameAsync();
         var body = await req.GetBody<AuthPrincipal>(cancellationToken);
         var platform = req.GetQueryParameter("platform", required: false);
         var country = req.GetQueryParameter("country", required: false);
@@ -50,25 +51,23 @@ public class PrincipalFunction(CosmosMainRepository repo, CosmosSafetyRepository
 
         var job7 = new GoPublicModel(userId, DateTimeOffset.UtcNow.AddDays(7))
         {
-            Email = body.Email,
+            Email = email,
         };
 
         await repoJob.UpsertItemAsync(job7);
 
         var job30 = new GoPublicModel(userId, DateTimeOffset.UtcNow.AddDays(30))
         {
-            Email = body.Email,
+            Email = email,
         };
 
         await repoJob.UpsertItemAsync(job30);
 
         var zepto = new ZeptoMailClient(factory, ApiStartup.Configurations.ZeptoMail!.ApiKey!);
-        if (email.NotEmpty()) _ = zepto.SendWelcomeTemplate(userId, email, body.DisplayName, cancellationToken);
+        if (email.NotEmpty()) _ = zepto.SendWelcomeTemplate(userId, email, displayName, cancellationToken);
 
         var principal = new AuthPrincipal(userId)
         {
-            DisplayName = body.DisplayName,
-            Email = email,
             Events = body.Events,
         };
 
