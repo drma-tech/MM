@@ -1,4 +1,5 @@
 using Clerk.BackendAPI;
+using Clerk.BackendAPI.Models.Operations;
 using FluentValidation;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
@@ -273,5 +274,15 @@ public static class PrincipalHelper
     {
         var sdk = new ClerkBackendApi(bearerAuth: ApiStartup.Configurations.ClerkAuth!.SecretKey);
         await sdk.Users.DeleteAsync(userId);
+    }
+
+#pragma warning disable MA0016 // Prefer using collection abstraction instead of implementation
+    public static async Task<GetUserListResponse> ListClerkUsers(List<string>? userIds)
+#pragma warning restore MA0016 // Prefer using collection abstraction instead of implementation
+    {
+        var sdk = new ClerkBackendApi(bearerAuth: ApiStartup.Configurations.ClerkAuth!.SecretKey);
+
+        var request = new GetUserListRequest() { UserId = userIds, Limit = 100 };
+        return await sdk.Users.ListAsync(request);
     }
 }
