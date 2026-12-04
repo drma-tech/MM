@@ -22,9 +22,9 @@ public class StorageHelper(IConfiguration configuration)
         await client.UploadAsync(stream, headers, cancellationToken: cancellationToken);
     }
 
-    public string GeneratePhotoToken(PhotoType type, string? photoId, DateTimeOffset expiration)
+    public string? GeneratePhotoToken(PhotoType type, string? photoId, DateTimeOffset expiration)
     {
-        if (photoId.Empty()) throw new ArgumentException("Photo ID is required.", nameof(photoId));
+        if (photoId.Empty()) return null;
 
         var container = new BlobContainerClient(Configuration.GetValue<string>(BlobConnectionString), GetPhotoContainer(type));
         var blob = container.GetBlobClient(photoId);
