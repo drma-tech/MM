@@ -10,7 +10,7 @@ namespace MM.API.Functions.Auth;
 
 public static class ProfileHelper
 {
-    public static async Task<ProfileModel?> GetProfile(StorageHelper storageHelper, CosmosProfileOffRepository? repoOff, CosmosProfileOnRepository repoOn, 
+    public static async Task<ProfileModel?> GetProfile(StorageHelper storageHelper, CosmosProfileOffRepository? repoOff, CosmosProfileOnRepository repoOn,
         string? userId, CancellationToken cancellationToken)
     {
         //todo: on second phase, exchange to ON by default
@@ -19,7 +19,7 @@ public static class ProfileHelper
 
         profile ??= await repoOn.ReadItemAsync<ProfileModel>(new ProfileIdentity(userId), cancellationToken);
 
-        profile!.GenerateSasTokens(
+        profile?.GenerateSasTokens(
             storageHelper.GeneratePhotoToken(ImageHelper.PhotoType.Face, profile?.Gallery?.FaceId, DateTimeOffset.UtcNow.AddDays(1)),
             storageHelper.GeneratePhotoToken(ImageHelper.PhotoType.Body, profile?.Gallery?.BodyId, DateTimeOffset.UtcNow.AddDays(1))
         );
