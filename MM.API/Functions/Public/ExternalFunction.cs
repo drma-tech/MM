@@ -1,7 +1,6 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.Configuration;
-using MM.API.Core.Auth;
 using System.Net;
 
 namespace MM.API.Functions.Public;

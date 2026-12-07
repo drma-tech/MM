@@ -1,6 +1,5 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using MM.API.Core.Auth;
 using MM.API.Core.Models;
 using MM.API.Functions.Auth;
 using Svix.Exceptions;

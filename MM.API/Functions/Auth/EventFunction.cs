@@ -47,61 +47,61 @@ public static class EventHelper
 
 public class EventFunction(StorageHelper storageHelper, CosmosMainRepository repoGen, CosmosProfileOnRepository repoOn)
 {
-    [Function("InteractionGet")]
-    public async Task<HttpResponseData?> InteractionGet([HttpTrigger(AuthorizationLevel.Function, Method.Get, Route = "interaction/get/{id}")]
-        HttpRequestData req, string id, CancellationToken cancellationToken)
-    {
-        var userId = await req.GetUserIdAsync();
+    //[Function("InteractionGet")]
+    //public async Task<HttpResponseData?> InteractionGet([HttpTrigger(AuthorizationLevel.Function, Method.Get, Route = "interaction/get/{id}")]
+    //    HttpRequestData req, string id, CancellationToken cancellationToken)
+    //{
+    //    var userId = await req.GetUserIdAsync();
 
-        var interaction = await repoGen.GetInteractionModel(userId, id, cancellationToken);
+    //    var interaction = await repoGen.GetInteractionModel(userId, id, cancellationToken);
 
-        return await req.CreateResponse(interaction, TtlCache.OneHour, isPublic: false, cancellationToken);
-    }
+    //    return await req.CreateResponse(interaction, TtlCache.OneHour, isPublic: false, cancellationToken);
+    //}
 
-    [Function("InteractionLike")]
-    public async Task<HttpResponseData?> InteractionLike([HttpTrigger(AuthorizationLevel.Function, Method.Post, Route = "interaction/like/{origin}/{id}")]
-        HttpRequestData req, Origin origin, string id, CancellationToken cancellationToken)
-    {
-        var userId = await req.GetUserIdAsync();
-        var userProfile = await ProfileHelper.GetProfile(storageHelper, null, repoOn, userId, cancellationToken) ??
-                          throw new NotificationException("user not found");
+    //[Function("InteractionLike")]
+    //public async Task<HttpResponseData?> InteractionLike([HttpTrigger(AuthorizationLevel.Function, Method.Post, Route = "interaction/like/{origin}/{id}")]
+    //    HttpRequestData req, Origin origin, string id, CancellationToken cancellationToken)
+    //{
+    //    var userId = await req.GetUserIdAsync();
+    //    var userProfile = await ProfileHelper.GetProfile(storageHelper, null, repoOn, userId, cancellationToken) ??
+    //                      throw new NotificationException("user not found");
 
-        //add like to partner
-        var partnerLikes = await repoGen.GetMyLikes(id, cancellationToken);
-        var partnerSettings = await repoGen.ReadItemAsync<SettingModel>(new MainIdentity(MainType.Setting, id), cancellationToken);
+    //    //add like to partner
+    //    var partnerLikes = await repoGen.GetMyLikes(id, cancellationToken);
+    //    var partnerSettings = await repoGen.ReadItemAsync<SettingModel>(new MainIdentity(MainType.Setting, id), cancellationToken);
 
-        partnerLikes.Items.Add(new PersonModel(userProfile, partnerSettings?.BlindDate ?? false));
+    //    partnerLikes.Items.Add(new PersonModel(userProfile, partnerSettings?.BlindDate ?? false));
 
-        //create interaction between users
-        var interaction = await repoGen.SetInteractionNew(userId, id, EventType.Like, origin, cancellationToken);
+    //    //create interaction between users
+    //    var interaction = await repoGen.SetInteractionNew(userId, id, EventType.Like, origin, cancellationToken);
 
-        if (interaction.Status == InteractionStatus.Match)
-        {
-            var partnerProfile = await ProfileHelper.GetProfile(storageHelper, null, repoOn, id, cancellationToken) ??
-                                 throw new NotificationException("user not found");
+    //    if (interaction.Status == InteractionStatus.Match)
+    //    {
+    //        var partnerProfile = await ProfileHelper.GetProfile(storageHelper, null, repoOn, id, cancellationToken) ??
+    //                             throw new NotificationException("user not found");
 
-            var userLikes = await repoGen.GetMyLikes(userId, cancellationToken);
-            var userMatches = await repoGen.GetMyMatches(userId, cancellationToken);
+    //        var userLikes = await repoGen.GetMyLikes(userId, cancellationToken);
+    //        var userMatches = await repoGen.GetMyMatches(userId, cancellationToken);
 
-            var partnerMatches = await repoGen.GetMyMatches(id, cancellationToken);
+    //        var partnerMatches = await repoGen.GetMyMatches(id, cancellationToken);
 
-            await repoGen.SetMyMatches((userProfile, userLikes, userMatches),
-                (partnerProfile, partnerLikes, partnerMatches), cancellationToken);
-        }
+    //        await repoGen.SetMyMatches((userProfile, userLikes, userMatches),
+    //            (partnerProfile, partnerLikes, partnerMatches), cancellationToken);
+    //    }
 
-        await repoGen.UpsertItemAsync(partnerLikes);
+    //    await repoGen.UpsertItemAsync(partnerLikes);
 
-        return await req.CreateResponse(interaction, TtlCache.OneHour, isPublic: false, cancellationToken);
-    }
+    //    return await req.CreateResponse(interaction, TtlCache.OneHour, isPublic: false, cancellationToken);
+    //}
 
-    [Function("InteractionDislike")]
-    public async Task<HttpResponseData?> InteractionDislike([HttpTrigger(AuthorizationLevel.Function, Method.Post, Route = "interaction/dislike/{origin}/{id}")]
-        HttpRequestData req, Origin origin, string id, CancellationToken cancellationToken)
-    {
-        var userId = await req.GetUserIdAsync();
+    //[Function("InteractionDislike")]
+    //public async Task<HttpResponseData?> InteractionDislike([HttpTrigger(AuthorizationLevel.Function, Method.Post, Route = "interaction/dislike/{origin}/{id}")]
+    //    HttpRequestData req, Origin origin, string id, CancellationToken cancellationToken)
+    //{
+    //    var userId = await req.GetUserIdAsync();
 
-        var interaction = await repoGen.SetInteractionNew(userId, id, EventType.Dislike, origin, cancellationToken);
+    //    var interaction = await repoGen.SetInteractionNew(userId, id, EventType.Dislike, origin, cancellationToken);
 
-        return await req.CreateResponse(interaction, TtlCache.OneHour, isPublic: false, cancellationToken);
-    }
+    //    return await req.CreateResponse(interaction, TtlCache.OneHour, isPublic: false, cancellationToken);
+    //}
 }

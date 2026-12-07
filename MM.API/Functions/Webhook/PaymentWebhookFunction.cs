@@ -19,88 +19,88 @@ public class PaymentWebhookFunction(CosmosMainRepository repo, IHostEnvironment 
     private const string APP = "app";
     private const string USERID = "userId";
 
-    [Function("PostAppleWebhook")]
-    public async Task PostAppleWebhook(
-        [HttpTrigger(AuthorizationLevel.Anonymous, Method.Post, Route = "public/apple/webhook")] HttpRequestData req, CancellationToken cancellationToken)
-    {
-        var body = await req.ReadFromJsonAsync<Dictionary<string, string>>(cancellationToken) ?? throw new InvestigationException("body null");
+    //[Function("PostAppleWebhook")]
+    //public async Task PostAppleWebhook(
+    //    [HttpTrigger(AuthorizationLevel.Anonymous, Method.Post, Route = "public/apple/webhook")] HttpRequestData req, CancellationToken cancellationToken)
+    //{
+    //    var body = await req.ReadFromJsonAsync<Dictionary<string, string>>(cancellationToken) ?? throw new InvestigationException("body null");
 
-        if (!body.TryGetValue("signedPayload", out var signedPayload)) throw new InvestigationException("signedPayload null");
+    //    if (!body.TryGetValue("signedPayload", out var signedPayload)) throw new InvestigationException("signedPayload null");
 
-        var expectedEnvironment = hostEnvironment.IsProduction() ? "Production" : "Sandbox";
-        var appleConfig = ApiStartup.Configurations.Apple ?? throw new InvestigationException("Apple configuration missing");
-        var notification = AppleJwtDecoder.DecodeServerNotification(signedPayload, appleConfig, expectedEnvironment);
+    //    var expectedEnvironment = hostEnvironment.IsProduction() ? "Production" : "Sandbox";
+    //    var appleConfig = ApiStartup.Configurations.Apple ?? throw new InvestigationException("Apple configuration missing");
+    //    var notification = AppleJwtDecoder.DecodeServerNotification(signedPayload, appleConfig, expectedEnvironment);
 
-        var info = notification.Data;
+    //    var info = notification.Data;
 
-        var transaction = AppleJwtDecoder.DecodeTransaction(info.SignedTransactionInfo, info.BundleId, info.Environment);
+    //    var transaction = AppleJwtDecoder.DecodeTransaction(info.SignedTransactionInfo, info.BundleId, info.Environment);
 
-        var originalTransactionId = transaction.OriginalTransactionId;
+    //    var originalTransactionId = transaction.OriginalTransactionId;
 
-        var results = await repo.Query<AuthPrincipal>(MainType.Principal, x => x.AuthPurchases.Any(p => p.PurchaseId == originalTransactionId), transform: null, cancellationToken);
+    //    var results = await repo.Query<AuthPrincipal>(MainType.Principal, x => x.AuthPurchases.Any(p => p.PurchaseId == originalTransactionId), transform: null, cancellationToken);
 
-        var client = results.LastOrDefault() ?? throw new InvestigationException($"client null - originalTransactionId:{originalTransactionId}");
-        var sub = client.GetPurchase(originalTransactionId, PaymentProvider.Apple);
+    //    var client = results.LastOrDefault() ?? throw new InvestigationException($"client null - originalTransactionId:{originalTransactionId}");
+    //    var sub = client.GetPurchase(originalTransactionId, PaymentProvider.Apple);
 
-        //TODO: review this, as we dont deal with subscriptions anymore (sparks need a specific value)
-        switch (notification.NotificationType.ToUpperInvariant())
-        {
-            case "SUBSCRIBED":
-            case "DID_RENEW":
-            case "DID_RECOVER":
-            case "OFFER_REDEEMED":
-                sub.Sparks = 10;
-                client.Sparks += 10;
-                break;
+    //    //TODO: review this, as we dont deal with subscriptions anymore (sparks need a specific value)
+    //    switch (notification.NotificationType.ToUpperInvariant())
+    //    {
+    //        case "SUBSCRIBED":
+    //        case "DID_RENEW":
+    //        case "DID_RECOVER":
+    //        case "OFFER_REDEEMED":
+    //            sub.Sparks = 10;
+    //            client.Sparks += 10;
+    //            break;
 
-            case "EXPIRED":
-            case "GRACE_PERIOD_EXPIRED":
-            case "REFUND":
-            case "REVOKE":
-                sub.Sparks = 0;
-                break;
-        }
+    //        case "EXPIRED":
+    //        case "GRACE_PERIOD_EXPIRED":
+    //        case "REFUND":
+    //        case "REVOKE":
+    //            sub.Sparks = 0;
+    //            break;
+    //    }
 
-        client.UpdatePurchase(sub);
+    //    client.UpdatePurchase(sub);
 
-        var ip = req.GetUserIP(includePort: true);
-        client.Events.Add(new EventItem("Apple (Webhooks)", $"SubscriptionId = {originalTransactionId}, Type = {notification.NotificationType}, Subtype = {notification.Subtype}", ip));
+    //    var ip = req.GetUserIP(includePort: true);
+    //    client.Events.Add(new EventItem("Apple (Webhooks)", $"SubscriptionId = {originalTransactionId}, Type = {notification.NotificationType}, Subtype = {notification.Subtype}", ip));
 
-        await repo.UpsertItemAsync(client);
-        await SyncClerkAccountDeletionAsync(client.UserId ?? throw new InvestigationException("Apple subscription user id is missing"), client.GetActivePurchase() is not null);
-    }
+    //    await repo.UpsertItemAsync(client);
+    //    await SyncClerkAccountDeletionAsync(client.UserId ?? throw new InvestigationException("Apple subscription user id is missing"), client.GetActivePurchase() is not null);
+    //}
 
-    [Function("PostStripeWebhook")]
-    public async Task<HttpResponseData> PostStripeWebhook(
-        [HttpTrigger(AuthorizationLevel.Anonymous, Method.Post, Route = "public/stripe/webhook")] HttpRequestData req, CancellationToken cancellationToken)
-    {
-        var json = await new StreamReader(req.Body).ReadToEndAsync(cancellationToken);
+    //[Function("PostStripeWebhook")]
+    //public async Task<HttpResponseData> PostStripeWebhook(
+    //    [HttpTrigger(AuthorizationLevel.Anonymous, Method.Post, Route = "public/stripe/webhook")] HttpRequestData req, CancellationToken cancellationToken)
+    //{
+    //    var json = await new StreamReader(req.Body).ReadToEndAsync(cancellationToken);
 
-        req.Headers.TryGetValues("Stripe-Signature", out var Signature);
-        if (string.IsNullOrEmpty(Signature?.First())) throw new InvestigationException("Stripe signature missing");
-        var stripeEvent = Stripe.EventUtility.ConstructEvent(json, Signature?.First(), ApiStartup.Configurations.Stripe?.SigningSecret ?? throw new InvestigationException("Stripe SigningSecret not configured"), throwOnApiVersionMismatch: false);
+    //    req.Headers.TryGetValues("Stripe-Signature", out var Signature);
+    //    if (string.IsNullOrEmpty(Signature?.First())) throw new InvestigationException("Stripe signature missing");
+    //    var stripeEvent = Stripe.EventUtility.ConstructEvent(json, Signature?.First(), ApiStartup.Configurations.Stripe?.SigningSecret ?? throw new InvestigationException("Stripe SigningSecret not configured"), throwOnApiVersionMismatch: false);
 
-        if (stripeEvent.Type.StartsWith("checkout.session", StringComparison.OrdinalIgnoreCase)) //completed, async_payment_succeeded
-        {
-            (bool success, HttpResponseData? value) = await ProcessCheckoutSession(req, stripeEvent, cancellationToken);
+    //    if (stripeEvent.Type.StartsWith("checkout.session", StringComparison.OrdinalIgnoreCase)) //completed, async_payment_succeeded
+    //    {
+    //        (bool success, HttpResponseData? value) = await ProcessCheckoutSession(req, stripeEvent, cancellationToken);
 
-            if (!success)
-            {
-                return value!;
-            }
-        }
-        else if (string.Equals(stripeEvent.Type, "customer.deleted", StringComparison.OrdinalIgnoreCase))
-        {
-            (bool success, HttpResponseData? value) = await ProcessCustomerDeleted(req, stripeEvent, cancellationToken);
+    //        if (!success)
+    //        {
+    //            return value!;
+    //        }
+    //    }
+    //    else if (string.Equals(stripeEvent.Type, "customer.deleted", StringComparison.OrdinalIgnoreCase))
+    //    {
+    //        (bool success, HttpResponseData? value) = await ProcessCustomerDeleted(req, stripeEvent, cancellationToken);
 
-            if (!success)
-            {
-                return value!;
-            }
-        }
+    //        if (!success)
+    //        {
+    //            return value!;
+    //        }
+    //    }
 
-        return await req.CreateResponse(HttpStatusCode.OK, "webhook received", cancellationToken);
-    }
+    //    return await req.CreateResponse(HttpStatusCode.OK, "webhook received", cancellationToken);
+    //}
 
     private async Task<(bool success, HttpResponseData? value)> ProcessCheckoutSession(HttpRequestData req, Stripe.Event stripeEvent, CancellationToken cancellationToken)
     {
