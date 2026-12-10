@@ -653,7 +653,7 @@
         </div>
         <div class="support-section">
             <h2>1. Information We Collect</h2>
-            <p><b>Account information.</b> We use Clerk to manage registration and authentication. This may involve your email address, account identifier, name, and authentication records. We also record certain access information, such as sign-in dates, platform, country, and IP address, for account security and abuse prevention.</p>
+            <p><b>Account information.</b> We use Clerk, an account authentication and management service, to manage registration and sign-in. Your email address and account credentials are handled by Clerk and are not stored in our application database. Our application uses the account identifier provided by Clerk to associate your profile and other service data with your account. We also maintain limited access records, which may include sign-in dates, platform, country, and IP address, for account security and abuse prevention.</p>
             <p><b>Profile and compatibility information.</b> If you create a profile, we process the information you choose to provide, which may include your age or date of birth, location, nationality, languages, relationship intentions, lifestyle, interests, personality, family plans, and preferences about a potential partner. Depending on the fields you complete, this may also include sensitive information such as ethnicity, religion, biological sex, gender identity, sexual orientation, disability, or neurodiversity, as well as information about health-related matters, finances, and intimate preferences.</p>
             <p><b>Photos and identity verification.</b> We process profile photos and, where applicable, images or other information submitted for identity and age verification. Didit performs identity verification. AWS Rekognition may analyze images for face detection, face comparison, and content-safety checks.</p>
             <p><b>Location information.</b> You may provide your country, state, and city in your profile. If you choose to use location detection, your device may provide GPS coordinates so that HERE can derive a location such as your city, state, and country. We store the derived profile location, not a history of your precise GPS movements.</p>
@@ -688,17 +688,17 @@
             <h2>5. Service Providers and Information Sharing</h2>
             <p>We do not sell personal information in exchange for money. We share information with service providers when reasonably necessary to operate Modern Matchmaker, provide a feature you request, process a transaction, protect users, or meet legal requirements. Depending on the service and feature, providers may include:</p>
             <ul>
-                <li><b>Clerk:</b> account registration and authentication.</li>
-                <li><b>Microsoft Azure:</b> cloud infrastructure, application hosting, database services through Azure Cosmos DB, and file storage through Azure Blob Storage.</li>
-                <li><b>Didit:</b> identity and age verification.</li>
-                <li><b>AWS Rekognition:</b> image analysis, including face-related checks and content-safety analysis.</li>
-                <li><b>HERE:</b> conversion of device location coordinates into profile location details when you use location detection.</li>
-                <li><b>Stripe and Apple:</b> payment processing and subscription management, depending on the purchase method available to you.</li>
-                <li><b>Sentry:</b> application monitoring, error reporting, and technical diagnostics.</li>
-                <li><b>Microsoft Clarity and Google Analytics:</b> analytics and information about how the service is used.</li>
-                <li><b>Google AdSense:</b> delivery and measurement of advertisements, where advertising is enabled.</li>
-                <li><b>UserJot:</b> feedback, suggestions, and product communication.</li>
-                <li><b>ZeptoMail:</b> delivery of account and service-related emails.</li>
+                <li><b>Clerk:</b> an account authentication and management service that handles registration, sign-in, and account credentials.</li>
+                <li><b>Microsoft Azure:</b> the cloud infrastructure provider used to host the application, operate Azure Cosmos DB for application data, and store files in Azure Blob Storage.</li>
+                <li><b>Didit:</b> an identity-verification provider that processes the information and documents required to verify identity and age.</li>
+                <li><b>AWS Rekognition:</b> an image-analysis service that may perform face detection, face comparison, and content-safety checks.</li>
+                <li><b>HERE:</b> a location-services provider that converts device coordinates into location details when you choose to use location detection.</li>
+                <li><b>Stripe and Apple:</b> payment and subscription providers. The provider involved depends on the purchase method and platform available to you.</li>
+                <li><b>Sentry:</b> an application-monitoring service used to report errors and diagnose technical issues.</li>
+                <li><b>Microsoft Clarity and Google Analytics:</b> analytics services used to understand how people use and interact with the service.</li>
+                <li><b>Google AdSense:</b> an advertising service used to deliver and measure advertisements when advertising is enabled.</li>
+                <li><b>UserJot:</b> a feedback platform used to receive suggestions, feature requests, and product feedback.</li>
+                <li><b>ZeptoMail:</b> an email-delivery service used to send account and service-related messages.</li>
             </ul>
             <p>These providers may process information on our behalf or under their own privacy terms, depending on their role. Some disclosures to analytics or advertising providers may be considered “sharing” for cross-context behavioral advertising under certain privacy laws, even when no money is exchanged. Where applicable, you may request to opt out by contacting us at <a href="mailto:support@modern-matchmaker.com">support@modern-matchmaker.com</a>.</p>
             <p>We may also disclose information when required by law, in response to valid legal requests, to protect users or the service, or in connection with a merger, acquisition, financing, or sale of all or part of our business, subject to applicable privacy requirements.</p>
@@ -711,7 +711,7 @@
         </div>
         <div class="support-section">
             <h2>7. Photos and Identity Verification</h2>
-            <p>Profile and verification images may be stored using Microsoft Azure Blob Storage and accessed for the purposes for which they were provided. AWS Rekognition may process images to support face detection or comparison and to identify content that may violate our safety requirements.</p>
+            <p>Profile and verification photos are stored in private Azure Blob Storage containers rather than publicly accessible containers. Photo files are uploaded without account identifiers in their blob metadata, reducing the direct link between a stored image and an account. Access is provided through temporary, read-only, HTTPS links (shared access signatures) instead of permanent public URLs. These links expire, generally after one hour for profile and match-related access and up to one day for certain public-list displays. Anyone who obtains an active link may be able to access that specific photo until the link expires, so links should not be shared beyond their intended purpose. AWS Rekognition may process images to support face detection or comparison and to identify content that may violate our safety requirements.</p>
             <p>When you complete identity verification, Didit processes the information and documents required by its verification workflow. We receive verification results and limited related information needed to record the outcome and protect the service. For approved sessions, our system sends Didit a request to delete the verification session. Didit may nevertheless retain information where required by its own legal obligations or policies.</p>
         </div>
         <div class="support-section">
@@ -722,7 +722,7 @@
         <div class="support-section">
             <h2>9. Data Retention and Account Deletion</h2>
             <p>We retain personal information for as long as necessary for the purposes described in this Policy, including providing the service, maintaining accounts and profiles, protecting users, resolving disputes, and meeting legal obligations.</p>
-            <p>You may request account deletion or the deletion of personal information by contacting <a href="mailto:support@modern-matchmaker.com">support@modern-matchmaker.com</a>. After verifying your request, we will delete or anonymize information that we are not required or otherwise permitted to retain. Some records may be kept for a limited period where necessary for legal compliance, fraud prevention, security, or the establishment or defense of legal claims. Backup copies may remain until they are overwritten in the ordinary backup cycle. Information held independently by third-party providers is subject to their own retention policies and obligations.</p>
+            <p>You may request account deletion or the deletion of personal information through the available account features or by contacting <a href="mailto:support@modern-matchmaker.com">support@modern-matchmaker.com</a>. The deletion workflow is designed to remove the associated application data, profile photos, and related login and event records, as well as the associated Clerk account where applicable. After verifying your request, we delete or anonymize information that we are not required or otherwise permitted to retain. Some records may be kept for a limited period where necessary for legal compliance, fraud prevention, security, or the establishment or defense of legal claims. Backup copies may remain until they are overwritten in the ordinary backup cycle. Information held independently by third-party providers is subject to their own retention policies and obligations.</p>
         </div>
         <div class="support-section">
             <h2>10. Your Privacy Rights</h2>
@@ -735,7 +735,7 @@
         </div>
         <div class="support-section">
             <h2>12. Security and International Transfers</h2>
-            <p>We use technical and organizational measures designed to protect personal information against unauthorized access, loss, misuse, or disclosure. These measures include access controls and protections for data transmitted between your device and our services. No method of transmission or storage can be guaranteed to be completely secure.</p>
+            <p>Privacy is considered in how we design and operate Modern Matchmaker. We aim to minimize the personal information held in the application database: authentication is managed separately by Clerk, and we do not store your email address in our application database. Application records use a Clerk account identifier to associate information with an account, so this separation reduces directly identifying information but does not make the records anonymous. Photo storage is also separated from account details: photo blobs are kept in private containers, uploaded without account identifiers in blob metadata, and made available through temporary, read-only links that expire. We also avoid including IP addresses in application error and warning logs, although IP addresses may still be processed in limited access records for security purposes. We use technical and organizational safeguards, including access controls and protections for data transmitted between your device and our services. No method of transmission or storage can be guaranteed to be completely secure.</p>
             <p>DRMA Tech is established in Estonia. Our infrastructure and service providers may process information in the United States, the European Economic Area, and other countries, depending on the provider and service involved. Where required, international transfers are made subject to an appropriate legal basis and safeguards under applicable data protection law.</p>
         </div>
         <div class="support-section">
@@ -748,7 +748,7 @@
             <p>Modern Matchmaker is operated by DRMA Tech (Delivering Reliable Modern Apps Tech OÜ).</p>
         </div>
         <div class="support-footer">
-            <p>Last updated: November 9, 2026</p>
+            <p>Last updated: December 10, 2026</p>
             <p>For information about the rules governing your use of the platform, please read our <a href=@($"/{Culture}/legal/terms")>Terms of Use</a>.</p>
         </div>
     }
