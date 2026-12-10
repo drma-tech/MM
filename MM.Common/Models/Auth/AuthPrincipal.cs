@@ -11,9 +11,6 @@ public class AuthPrincipal(string? id) : MainDocument(new MainIdentity(MainType.
 
     public ISet<AuthPurchase> AuthPurchases { get; set; } = new HashSet<AuthPurchase>();
 
-    //todo: remove
-    public ISet<EventItem> Events { get; set; } = new HashSet<EventItem>();
-
     public AuthPurchase? GetActivePurchase()
     {
         return AuthPurchases.LastOrDefault(p => p.Sparks > 0);
