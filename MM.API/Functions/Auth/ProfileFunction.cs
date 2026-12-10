@@ -20,8 +20,8 @@ public static class ProfileHelper
         profile ??= await repoOn.ReadItemAsync<ProfileModel>(new ProfileIdentity(userId), cancellationToken);
 
         profile?.GenerateSasTokens(
-            storageHelper.GeneratePhotoToken(ImageHelper.PhotoType.Face, profile?.Gallery?.FaceId, DateTimeOffset.UtcNow.AddDays(1)),
-            storageHelper.GeneratePhotoToken(ImageHelper.PhotoType.Body, profile?.Gallery?.BodyId, DateTimeOffset.UtcNow.AddDays(1))
+            storageHelper.GeneratePhotoToken(ImageHelper.PhotoType.Face, profile?.Gallery?.FaceId, DateTimeOffset.UtcNow.AddHours(1)),
+            storageHelper.GeneratePhotoToken(ImageHelper.PhotoType.Body, profile?.Gallery?.BodyId, DateTimeOffset.UtcNow.AddHours(1))
         );
 
         return profile;

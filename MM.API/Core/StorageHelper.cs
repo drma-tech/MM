@@ -69,14 +69,14 @@ public class StorageHelper(IConfiguration configuration)
         return response.Value.Content;
     }
 
-    public async Task UploadSafetyPhoto(SafetyType type, Stream stream, string fileName, string userId, CancellationToken cancellationToken)
+    public async Task UploadSafetyPhoto(SafetyType type, Stream stream, string fileName, CancellationToken cancellationToken)
     {
         var container = new BlobContainerClient(Configuration.GetValue<string>(BlobConnectionString), GetSafetyContainer(type));
         var client = container.GetBlobClient(fileName);
 
         var headers = new BlobHttpHeaders { ContentType = "image/jpeg" };
 
-        await client.UploadAsync(stream, headers, new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { { "id", userId } }, cancellationToken: cancellationToken);
+        await client.UploadAsync(stream, headers, cancellationToken: cancellationToken);
     }
 
     public async Task DeleteSafetyPhoto(SafetyType type, string? pictureId, CancellationToken cancellationToken)

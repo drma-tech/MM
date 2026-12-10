@@ -157,7 +157,7 @@ public class StorageFunction(CosmosMainRepository repoGen, CosmosSafetyRepositor
         var idNewPhoto = Guid.NewGuid().ToString();
         var photoName = idNewPhoto + ".jpg";
 
-        await storageHelper.UploadSafetyPhoto(SafetyType.Gallery, streamStorage, photoName, userId, cancellationToken);
+        await storageHelper.UploadSafetyPhoto(SafetyType.Gallery, streamStorage, photoName, cancellationToken);
         if (safety.GalleryPhotoId.NotEmpty()) await storageHelper.DeleteSafetyPhoto(SafetyType.Gallery, safety.GalleryPhotoId, cancellationToken);
 
         safety.GalleryPhotoId = photoName;
