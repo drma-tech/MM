@@ -164,6 +164,7 @@ static void ConfigureApi(IServiceCollection collection)
     collection.AddScoped<PaymentPublicApi>();
     collection.AddScoped<PaymentAuthApi>();
     collection.AddScoped<IpInfoApi>();
+    collection.AddScoped<ProfileAdminApi>();
 }
 
 static async Task ConfigureCulture(NavigationManager? nav, IJSRuntime js)

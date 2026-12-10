@@ -1,10 +1,7 @@
-using Clerk.BackendAPI;
-using Clerk.BackendAPI.Models.Operations;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using MM.Common.Core.Types;
 using MM.Common.Models.Auth;
-using MM.Common.Models.Profile;
 
 namespace MM.API.Functions.Admin;
 
@@ -14,9 +11,11 @@ public class PrincipalFunction(CosmosMainRepository repo, CosmosProfileOffReposi
     //public async Task<HttpResponseData?> PrincipalGetAll(
     //   [HttpTrigger(AuthorizationLevel.Anonymous, Method.Get, Route = "principal/get-all")] HttpRequestData req, CancellationToken cancellationToken)
     //{
-    //    var data = await repo.ListAll<AuthPrincipal>(MainType.Principal, cancellationToken);
+    //    await req.ValidateAdminAsync();
 
-    //    return await req.CreateResponse(data, TtlCache.OneDay, cancellationToken);
+    //    var data = await repo.Query<AuthPrincipal>(MainType.Principal, null, null, cancellationToken);
+
+    //    return await req.CreateResponse(data, TtlCache.OneDay, CacheMode.NoCache, cancellationToken);
     //}
 
     //[Function("PrincipalPrivateModeUser")]
