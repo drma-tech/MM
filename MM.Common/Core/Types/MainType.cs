@@ -3,7 +3,7 @@
     public enum MainType
     {
         Principal = 1,
-        Login = 2,
+        Login = 2,//TODO: REMOVE
         Filter = 3,
         Setting = 4,
         Suggestions = 5,

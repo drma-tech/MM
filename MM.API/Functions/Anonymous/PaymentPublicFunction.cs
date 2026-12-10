@@ -4,7 +4,7 @@ using MM.Common.Models.Subscription;
 using Stripe.Checkout;
 using System.Net;
 
-namespace MM.API.Functions.Public;
+namespace MM.API.Functions.Anonymous;
 
 public class PaymentPublicFunction
 {

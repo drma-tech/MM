@@ -1,19 +1,16 @@
 using Clerk.BackendAPI;
 using Clerk.BackendAPI.Models.Operations;
-using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using MM.API.Core.Auth;
+using Microsoft.Extensions.Hosting;
 using MM.Common.Core.Types;
 using MM.Common.Models.Auth;
 using Stripe.Checkout;
 using System.Globalization;
 using System.Net;
-using System.Net.Http.Json;
-using Microsoft.Extensions.Hosting;
 
-namespace MM.API.Functions.Webhook;
+namespace MM.API.Functions.External;
 
-public class PaymentWebhookFunction(CosmosMainRepository repo, IHostEnvironment hostEnvironment)
+public class PaymentWebhookFunction(CosmosMainRepository repo, CosmosColdRepository repoCold, IHostEnvironment hostEnvironment)
 {
     private const string APP_CODE = "mm";
     private const string APP = "app";
@@ -133,7 +130,7 @@ public class PaymentWebhookFunction(CosmosMainRepository repo, IHostEnvironment 
 
                 var ip = req.GetUserIP(includePort: true);
                 var type = stripeEvent.Type.Split(".")[2];
-                principal.Events.Add(new EventItem("Stripe (Webhooks)", string.Create(CultureInfo.InvariantCulture, $"Type = {type}, Status = {obj.PaymentStatus}, Qtd = {quantity} for SessionId = {obj.Id}"), ip));
+                await EventService.AddEvent(repoCold, userId, "Stripe (Webhooks)", string.Create(CultureInfo.InvariantCulture, $"Type = {type}, Status = {obj.PaymentStatus}, Qtd = {quantity} for SessionId = {obj.Id}"), ip, cancellationToken);
             }
         }
 
@@ -188,6 +185,7 @@ public class PaymentWebhookFunction(CosmosMainRepository repo, IHostEnvironment 
             requestBody: new UpdateUserRequestBody
             {
                 DeleteSelfEnabled = !isPremium,
-            });
+            }
+        );
     }
 }

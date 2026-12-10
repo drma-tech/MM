@@ -1,4 +1,5 @@
-﻿using MM.Common.Models.Auth;
+﻿using MM.Common.Core.Requests;
+using MM.Common.Models.Auth;
 using MM.Common.Models.Dashboard;
 using MM.Common.Models.Profile;
 using MM.Common.Models.Subscription;
@@ -27,6 +28,7 @@ namespace MM.WEB.Core.Context
     [JsonSerializable(typeof(LastUsersCache))]
     [JsonSerializable(typeof(LastRegionUsersCache))]
     [JsonSerializable(typeof(ProfileManage))]
+    [JsonSerializable(typeof(RemoveRequest))]
     internal sealed partial class ApiContext : JsonSerializerContext
     {
     }

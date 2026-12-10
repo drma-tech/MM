@@ -10,6 +10,8 @@ public class AuthPrincipal(string? id) : MainDocument(new MainIdentity(MainType.
     public int Sparks { get; set; }
 
     public ISet<AuthPurchase> AuthPurchases { get; set; } = new HashSet<AuthPurchase>();
+
+    //todo: remove
     public ISet<EventItem> Events { get; set; } = new HashSet<EventItem>();
 
     public AuthPurchase? GetActivePurchase()
@@ -68,14 +70,4 @@ public class AuthPurchase : EqualityBase<AuthPurchase>
     public AccountProduct? Product { get; set; }
 
     protected override object?[] EqualityValues => [PurchaseId, SessionId];
-}
-
-public class EventItem(string? origin, string? description, string? ip) : EqualityBase<EventItem>
-{
-    public string? Origin { get; set; } = origin;
-    public DateTimeOffset Date { get; set; } = DateTimeOffset.UtcNow;
-    public string? Description { get; set; } = description;
-    public string? Ip { get; set; } = ip;
-
-    protected override object?[] EqualityValues => [Origin, Date];
 }

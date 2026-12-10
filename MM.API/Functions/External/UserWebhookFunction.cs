@@ -1,17 +1,16 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using MM.API.Core.Models;
-using MM.API.Functions.Auth;
 using Svix.Exceptions;
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
-namespace MM.API.Functions.Webhook;
+namespace MM.API.Functions.External;
 
-public class UserWebhookFunction(CosmosMainRepository repo, CosmosProfileOffRepository repoOff, CosmosProfileOnRepository repoOn, CosmosTrashRepository repoTrash,
-    CosmosSafetyRepository repoSafety, StorageHelper storageHelper, IHttpClientFactory factory)
+public class UserWebhookFunction(CosmosMainRepository repoMain, CosmosProfileOffRepository repoOff, CosmosProfileOnRepository repoOn,
+    CosmosSafetyRepository repoSafety, CosmosColdRepository repoCold, StorageHelper storageHelper, IHttpClientFactory factory)
 {
     [Function("PostClerkWebhook")]
     public async Task<HttpResponseData> PostClerkWebhook(
@@ -45,7 +44,9 @@ public class UserWebhookFunction(CosmosMainRepository repo, CosmosProfileOffRepo
 
         if (string.Equals(obj?.type, "user.deleted", StringComparison.OrdinalIgnoreCase) && obj?.data?.deleted == true)
         {
-            await PrincipalHelper.DeleteUser(repo, repoOff, repoOn, repoTrash, repoSafety, factory, storageHelper, obj.data.id, deleteClerk: false, cancellationToken);
+            await UserService.DeleteUser(repoMain, repoOff, repoOn, repoSafety, repoCold, factory, storageHelper, obj.data.id, deleteClerk: false, cancellationToken);
+            await EventService.DeleteEvents(repoCold, obj.data.id);
+            await LoginService.DeleteLogins(repoCold, obj.data.id);
         }
 
         return await req.CreateResponse(HttpStatusCode.OK, "webhook received", cancellationToken);

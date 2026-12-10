@@ -91,9 +91,9 @@ static void ConfigureServices(IServiceCollection services)
 
         services.AddSingleton<CosmosMainRepository>();
         services.AddSingleton<CosmosCacheRepository>();
+        services.AddSingleton<CosmosColdRepository>();
         services.AddSingleton<CosmosJobRepository>();
         services.AddSingleton<CosmosSafetyRepository>();
-        services.AddSingleton<CosmosTrashRepository>();
         services.AddSingleton<CosmosProfileOffRepository>();
         services.AddSingleton<CosmosProfileOnRepository>();
         services.AddSingleton<StorageHelper>();

@@ -4,7 +4,7 @@ using MM.Common.Core.Types;
 using MM.Common.Models.Auth;
 using MM.Common.Models.Job;
 
-namespace MM.API.Functions.Public;
+namespace MM.API.Functions.External;
 
 public class JobFunction(CosmosMainRepository repoMain, CosmosJobRepository repoJob, IHttpClientFactory factory)
 {

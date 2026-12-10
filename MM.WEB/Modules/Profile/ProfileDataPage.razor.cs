@@ -49,48 +49,6 @@ public partial class ProfileDataPage : PageCore<ProfileDataPage>
 
         if (Profile == null && AppStateStatic.IsAuthenticated)
         {
-            bool confirmed;
-            var language = await AppStateStatic.GetAppLanguage(JsRuntime, token);
-
-            if (language == AppLanguage.pt)
-            {
-                var message = new MarkupString(
-                    "Para fornecer correspondências mais precisas, solicitamos informações como etnia, religião e orientação sexual, que podem ser consideradas dados sensíveis pelas leis de privacidade.<br><br>" +
-                    "Ao clicar em “Concordo”, você consente com o processamento desses dados para fins de compatibilidade.<br><br>" +
-                    $"Consulte nossa <a href=\"/{Culture}/legal/privacy\" target=\"_blank\" style=\"color: var(--mud-palette-primary)\">Política de Privacidade</a> e nossos <a href=\"/{Culture}/legal/terms\" target=\"_blank\" style=\"color: var(--mud-palette-primary)\">Termos de Uso</a>."
-                );
-
-                confirmed = await DialogService.ShowMessageBoxAsync("Modern Matchmaker", message, Translations.Button.IAgree, Translations.Button.IDoNotAgree) ?? false;
-            }
-            else if (language == AppLanguage.es)
-            {
-                var message = new MarkupString(
-                    "Para ofrecer coincidencias más precisas, solicitamos información como etnia, religión y orientación sexual, que puede considerarse datos sensibles según las leyes de privacidad.<br><br>" +
-                    "Al hacer clic en “Acepto”, usted consiente el procesamiento de estos datos con fines de compatibilidad.<br><br>" +
-                    $"Consulte nuestra <a href=\"/{Culture}/legal/privacy\" target=\"_blank\" style=\"color: var(--mud-palette-primary)\">Política de Privacidad</a> y nuestros <a href=\"/{Culture}/legal/terms\" target=\"_blank\" style=\"color: var(--mud-palette-primary)\">Términos de Uso</a>."
-                );
-
-                confirmed = await DialogService.ShowMessageBoxAsync("Modern Matchmaker", message, Translations.Button.IAgree, Translations.Button.IDoNotAgree) ?? false;
-            }
-            else //English
-            {
-                var message = new MarkupString(
-                     "To provide accurate matches, we ask for information such as ethnicity, religion, and sexual orientation, which may be considered sensitive under privacy laws.<br><br>" +
-                     "By clicking “I agree”, you consent to the processing of this data for compatibility.<br><br>" +
-                     $"See our <a href=\"/{Culture}/legal/privacy\" target=\"_blank\" style=\"color: var(--mud-palette-primary)\">Privacy Policy</a> and <a href=\"/{Culture}/legal/terms\" target=\"_blank\" style=\"color: var(--mud-palette-primary)\">Terms of Use</a>."
-                 );
-
-                confirmed = await DialogService.ShowMessageBoxAsync("Modern Matchmaker", message, Translations.Button.IAgree, Translations.Button.IDoNotAgree) ?? false;
-            }
-
-            if (!confirmed)
-            {
-                Navigation.NavigateTo($"/{Culture}/profile");
-                return;
-            }
-
-            await PrincipalApi.Event(AppInfo.Title, "Data processing granted", token);
-
             await ShowWarning(Translations.Module.Profile.BasicRequired);
         }
 

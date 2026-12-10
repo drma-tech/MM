@@ -100,7 +100,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
         var userId = await req.GetUserIdAsync();
         var profile = await ProfileHelper.GetProfile(storageHelper, repoOff, repoOn, userId, cancellationToken);
 
-        return await req.CreateResponse(profile, TtlCache.OneDay, isPublic: false, cancellationToken);
+        return await req.CreateResponse(profile, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
 
     [Function("ProfileGetFilter")]
@@ -110,7 +110,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
         var userId = await req.GetUserIdAsync();
         var doc = await _repoGen.ReadItemAsync<FilterModel>(new MainIdentity(MainType.Filter, userId), cancellationToken);
 
-        return await req.CreateResponse(doc, TtlCache.OneDay, isPublic: false, cancellationToken);
+        return await req.CreateResponse(doc, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
 
     [Function("ProfileGetSetting")]
@@ -120,7 +120,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
         var userId = await req.GetUserIdAsync();
         var doc = await _repoGen.ReadItemAsync<SettingModel>(new MainIdentity(MainType.Setting, userId), cancellationToken);
 
-        return await req.CreateResponse(doc, TtlCache.OneDay, isPublic: false, cancellationToken);
+        return await req.CreateResponse(doc, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
 
     [Function("ProfileValidation")]
@@ -130,7 +130,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
         var userId = await req.GetUserIdAsync();
         var doc = await _repoGen.ReadItemAsync<ValidationModel>(new MainIdentity(MainType.Validation, userId), cancellationToken);
 
-        return await req.CreateResponse(doc, TtlCache.OneDay, isPublic: false, cancellationToken);
+        return await req.CreateResponse(doc, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
 
     [Function("ProfileGetView")]
@@ -162,7 +162,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
         //else if (profile.DtLastLogin >= DateTime.UtcNow.AddMonths(-1)) profile.ActivityStatus = ActivityStatus.Month;
         //else profile.ActivityStatus = ActivityStatus.Disabled;
 
-        return await req.CreateResponse(profile, TtlCache.OneDay, isPublic: false, cancellationToken);
+        return await req.CreateResponse(profile, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
 
     //[Function("ProfileListSearch")]
@@ -232,7 +232,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
 
         var obj = await _repoGen.ReadItemAsync<MyLikesModel>(new MainIdentity(MainType.Likes, userId), cancellationToken);
 
-        return await req.CreateResponse(obj, TtlCache.OneDay, isPublic: false, cancellationToken);
+        return await req.CreateResponse(obj, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
 
     [Function("ProfileGetMyMatches")]
@@ -243,6 +243,6 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
 
         var obj = await _repoGen.ReadItemAsync<MyMatchesModel>(new MainIdentity(MainType.Matches, userId), cancellationToken);
 
-        return await req.CreateResponse(obj, TtlCache.OneDay, isPublic: false, cancellationToken);
+        return await req.CreateResponse(obj, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
 }

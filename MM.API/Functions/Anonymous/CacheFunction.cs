@@ -7,9 +7,9 @@ using MM.Common.Models.Dashboard;
 using MM.Common.Models.Profile;
 using System.Text.Json;
 
-namespace MM.API.Functions.Public;
+namespace MM.API.Functions.Anonymous;
 
-public class CacheFunction(CosmosCacheRepository cacheRepo, CosmosMainRepository repo, CosmosProfileOffRepository repoOff, CosmosProfileOnRepository repoOn, IDistributedCache cache)
+public class CacheFunction(CosmosCacheRepository cacheRepo, CosmosMainRepository repo, CosmosProfileOffRepository repoOff, CosmosProfileOnRepository repoOn, CosmosColdRepository repoCold, IDistributedCache cache)
 {
     [Function("Dashboard")]
     public async Task<HttpResponseData?> Dashboard(
@@ -50,7 +50,7 @@ public class CacheFunction(CosmosCacheRepository cacheRepo, CosmosMainRepository
         async (value, cancellationToken) => await SaveCache(value, cacheKey, TtlCache.HalfDay, cancellationToken),
         cancellationToken);
 
-        return await req.CreateResponse(doc, TtlCache.HalfDay, isPublic: true, cancellationToken);
+        return await req.CreateResponse(doc, TtlCache.HalfDay, CacheMode.Public, cancellationToken);
     }
 
     [Function("LastUsers")]
@@ -67,7 +67,7 @@ public class CacheFunction(CosmosCacheRepository cacheRepo, CosmosMainRepository
         {
             var obj = new LastUsers();
 
-            var logins = await repo.Query<AuthLogin>(MainType.Login,
+            var logins = await repoCold.Query<AuthLogin>(ColdType.Login,
                 predicate: null,
                 p => p.OrderByDescending(x => x.TimestampCreated).Take(20),
                 cancellationToken);
@@ -85,7 +85,7 @@ public class CacheFunction(CosmosCacheRepository cacheRepo, CosmosMainRepository
         async (value, cancellationToken) => await SaveCache(value, cacheKey, TtlCache.HalfDay, cancellationToken),
         cancellationToken);
 
-        return await req.CreateResponse(doc, TtlCache.HalfDay, isPublic: true, cancellationToken);
+        return await req.CreateResponse(doc, TtlCache.HalfDay, CacheMode.Public, cancellationToken);
     }
 
     [Function("LastRegionUsers")]
@@ -105,7 +105,7 @@ public class CacheFunction(CosmosCacheRepository cacheRepo, CosmosMainRepository
         {
             var obj = new LastRegionUsers();
 
-            var logins = await repo.Query<AuthLogin>(MainType.Login,
+            var logins = await repoCold.Query<AuthLogin>(ColdType.Login,
                 p => p.Accesses.Any(x => x.Country == country),
                 p => p.OrderByDescending(x => x.TimestampCreated).Take(string.Equals(mode, "compact", StringComparison.OrdinalIgnoreCase) ? 20 : 40),
                 cancellationToken);
@@ -129,7 +129,7 @@ public class CacheFunction(CosmosCacheRepository cacheRepo, CosmosMainRepository
         async (value, cancellationToken) => await SaveCache(value, cacheKey, TtlCache.OneWeek, cancellationToken),
         cancellationToken);
 
-        return await req.CreateResponse(doc, TtlCache.OneWeek, isPublic: true, cancellationToken);
+        return await req.CreateResponse(doc, TtlCache.OneWeek, CacheMode.Public, cancellationToken);
     }
 
     private async Task SaveCache<TData>(CacheDocumentData<TData>? doc, string cacheKey, TtlCache ttl, CancellationToken cancellationToken) where TData : class, new()
