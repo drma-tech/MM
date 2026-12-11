@@ -73,8 +73,6 @@ public static class ProfileHelper
 
 public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepository repoOff, CosmosProfileOnRepository repoOn, StorageHelper storageHelper)
 {
-    private readonly CosmosMainRepository _repoGen = repoGen;
-
     [Function("ProfileGetAll")]
     public async Task<HttpResponseData?> ProfileGetAll(
        [HttpTrigger(AuthorizationLevel.Anonymous, Method.Get, Route = "profile/get-all")] HttpRequestData req, CancellationToken cancellationToken)
@@ -89,7 +87,14 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
         HashSet<ProfileManage> profileManages = [];
         foreach (var item in dataPrincipal.OrderByDescending(p => p.DateTimeCreated))
         {
-            profileManages.Add(new ProfileManage { Principal = item, Profile = merge.SingleOrDefault(p => p.Id == item.UserId) });
+            var profile = merge.SingleOrDefault(p => string.Equals(p.Id, item.UserId, StringComparison.OrdinalIgnoreCase));
+
+            profile?.GenerateSasTokens(
+                storageHelper.GeneratePhotoToken(ImageHelper.PhotoType.Face, profile?.Gallery?.FaceId, DateTimeOffset.UtcNow.AddHours(1)),
+                storageHelper.GeneratePhotoToken(ImageHelper.PhotoType.Body, profile?.Gallery?.BodyId, DateTimeOffset.UtcNow.AddHours(1))
+            );
+
+            profileManages.Add(new ProfileManage { Principal = item, Profile = profile });
         }
 
         return await req.CreateResponse(profileManages, TtlCache.OneDay, CacheMode.NoCache, cancellationToken);
@@ -110,7 +115,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
         [HttpTrigger(AuthorizationLevel.Function, Method.Get, Route = "profile/get-filter")] HttpRequestData req, CancellationToken cancellationToken)
     {
         var userId = await req.GetUserIdAsync();
-        var doc = await _repoGen.ReadItemAsync<FilterModel>(new MainIdentity(MainType.Filter, userId), cancellationToken);
+        var doc = await repoGen.ReadItemAsync<FilterModel>(new MainIdentity(MainType.Filter, userId), cancellationToken);
 
         return await req.CreateResponse(doc, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
@@ -120,7 +125,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
         [HttpTrigger(AuthorizationLevel.Function, Method.Get, Route = "profile/get-setting")] HttpRequestData req, CancellationToken cancellationToken)
     {
         var userId = await req.GetUserIdAsync();
-        var doc = await _repoGen.ReadItemAsync<SettingModel>(new MainIdentity(MainType.Setting, userId), cancellationToken);
+        var doc = await repoGen.ReadItemAsync<SettingModel>(new MainIdentity(MainType.Setting, userId), cancellationToken);
 
         return await req.CreateResponse(doc, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
@@ -130,7 +135,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
         [HttpTrigger(AuthorizationLevel.Function, Method.Get, Route = "profile/get-validation")] HttpRequestData req, CancellationToken cancellationToken)
     {
         var userId = await req.GetUserIdAsync();
-        var doc = await _repoGen.ReadItemAsync<ValidationModel>(new MainIdentity(MainType.Validation, userId), cancellationToken);
+        var doc = await repoGen.ReadItemAsync<ValidationModel>(new MainIdentity(MainType.Validation, userId), cancellationToken);
 
         return await req.CreateResponse(doc, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
@@ -185,7 +190,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
     {
         var userId = await req.GetUserIdAsync();
         var body = await req.GetBody<ProfileModel>(cancellationToken);
-        var principal = await _repoGen.ReadItemAsync<AuthPrincipal>(new MainIdentity(MainType.Principal, userId), cancellationToken) ?? throw new NotificationException("user not found");
+        var principal = await repoGen.ReadItemAsync<AuthPrincipal>(new MainIdentity(MainType.Principal, userId), cancellationToken) ?? throw new NotificationException("user not found");
 
         await req.ValidateUser(body.Identity.RawId, cancellationToken);
         body.SanitizeOpenTextFields();
@@ -212,7 +217,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
         var result = await validator.ValidateAsync(body, cancellationToken);
         if (!result.IsValid) throw new NotificationException(result.Errors[0].ErrorMessage);
 
-        return await _repoGen.UpsertItemAsync(body);
+        return await repoGen.UpsertItemAsync(body);
     }
 
     [Function("ProfileUpdateSetting")]
@@ -223,7 +228,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
 
         await req.ValidateUser(body.Identity.RawId, cancellationToken);
 
-        return await _repoGen.UpsertItemAsync(body);
+        return await repoGen.UpsertItemAsync(body);
     }
 
     [Function("ProfileGetMyLikes")]
@@ -232,7 +237,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
     {
         var userId = await req.GetUserIdAsync();
 
-        var obj = await _repoGen.ReadItemAsync<MyLikesModel>(new MainIdentity(MainType.Likes, userId), cancellationToken);
+        var obj = await repoGen.ReadItemAsync<MyLikesModel>(new MainIdentity(MainType.Likes, userId), cancellationToken);
 
         return await req.CreateResponse(obj, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
@@ -243,7 +248,7 @@ public class ProfileFunction(CosmosMainRepository repoGen, CosmosProfileOffRepos
     {
         var userId = await req.GetUserIdAsync();
 
-        var obj = await _repoGen.ReadItemAsync<MyMatchesModel>(new MainIdentity(MainType.Matches, userId), cancellationToken);
+        var obj = await repoGen.ReadItemAsync<MyMatchesModel>(new MainIdentity(MainType.Matches, userId), cancellationToken);
 
         return await req.CreateResponse(obj, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
