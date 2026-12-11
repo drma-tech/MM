@@ -18,6 +18,7 @@ public class ValidationApi(IHttpClientFactory http) : ApiCosmos<ValidationModel>
 
     public async Task<string?> CreateVerificationSession(string url, string? email, CancellationToken cancellationToken)
     {
+        //todo: send email by body
         return await GetStringAsync($"didit/create-verification-session?url={url}&email={email}", cancellationToken);
     }
 

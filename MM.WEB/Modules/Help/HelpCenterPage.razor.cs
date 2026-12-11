@@ -27,6 +27,7 @@ namespace MM.WEB.Modules.Help
                 {
                     Principal = AppStateStatic.Principal,
                     Login = await LoginApi.Get(Cts.Token),
+                    //todo: get events
                 };
 
                 var fileName = string.Create(CultureInfo.InvariantCulture, $"{AppInfo.Title.ToSlug()}_{DateTime.UtcNow:yyyyMMdd_HHmmss}.json");
@@ -42,10 +43,10 @@ namespace MM.WEB.Modules.Help
         {
             try
             {
+                //todo: change to - ask if users wants to delete anyway, even with  an active subscription, and if yes, cancel the subscription and delete the account
+                //if apple, ask the user to cancel the subscription in the apple store first, then delete the account
                 if (AppStateStatic.Principal == null) return;
 
-                // TODO: Remove this active-subscription check. The deletion request must be accepted independently of subscription cancellation.
-                // TODO: Audit the full deletion lifecycle, including all first-party stores, authentication, third-party processors, billing records, logs, support data, and backups. Retain only records supported by a documented legal basis and retention period.
                 if (AppStateStatic.Principal.Sparks > 0)
                 {
                     await DialogService.ShowMessageBoxAsync("You still have Sparks.", "Please spend your Sparks before deleting your profile.");

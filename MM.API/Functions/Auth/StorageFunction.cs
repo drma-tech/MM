@@ -160,6 +160,7 @@ public class StorageFunction(CosmosMainRepository repoGen, CosmosSafetyRepositor
         await storageHelper.UploadSafetyPhoto(SafetyType.Gallery, streamStorage, photoName, cancellationToken);
         if (safety.GalleryPhotoId.NotEmpty()) await storageHelper.DeleteSafetyPhoto(SafetyType.Gallery, safety.GalleryPhotoId, cancellationToken);
 
+        //todo: remove email and get it from clerk
         safety.GalleryPhotoId = photoName;
         safety.email = request.Email;
 

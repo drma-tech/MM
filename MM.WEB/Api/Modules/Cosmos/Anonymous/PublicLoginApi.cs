@@ -7,6 +7,7 @@ namespace MM.WEB.Api.Modules.Cosmos.Anonymous
     {
         public async Task SendEmail(string? email, string? reference, CancellationToken cancellationToken)
         {
+            //todo: send email by body
             await PostAsync($"public/login/email?email={email}&reference={reference ?? "error"}", cancellationToken);
         }
 

@@ -53,6 +53,8 @@ namespace MM.API.Services
                 await repoOn.DeleteItemAsync<ProfileModel>(new ProfileIdentity(userId));
             }
 
+            //todo: delete also safety photos
+
             await repo.DeleteItemAsync<FilterModel>(new MainIdentity(MainType.Filter, userId));
             await repo.DeleteItemAsync<SettingModel>(new MainIdentity(MainType.Setting, userId));
             await repo.DeleteItemAsync<MySuggestionsModel>(new MainIdentity(MainType.Suggestions, userId));
@@ -95,6 +97,8 @@ namespace MM.API.Services
             }
 
             //todo: delete userjot account if exists
+
+            //todo: delete jobs records if exists
         }
 
         public static async Task DeleteClerkUser(string userId)
