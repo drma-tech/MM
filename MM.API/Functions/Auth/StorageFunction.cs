@@ -82,6 +82,7 @@ public class StorageFunction(CosmosMainRepository repoGen, CosmosSafetyRepositor
         await storageHelper.UploadPhoto(request.PhotoType, stream2, photoId, cancellationToken);
 
         profile.UpdatePhoto(profile.Gallery);
+        GeneratePhotoSasTokens(profile);
 
         return await repo.UpsertItemAsync(profile);
     }
@@ -102,6 +103,7 @@ public class StorageFunction(CosmosMainRepository repoGen, CosmosSafetyRepositor
         profile.Gallery.UpdatePictureId(photoType, pictureId: null); //reset current photo data
 
         profile.UpdatePhoto(profile.Gallery);
+        GeneratePhotoSasTokens(profile);
 
         //reset validation flag
         var validation = await repoGen.ReadItemAsync<ValidationModel>(new MainIdentity(MainType.Validation, userId), cancellationToken);
@@ -171,5 +173,15 @@ public class StorageFunction(CosmosMainRepository repoGen, CosmosSafetyRepositor
         validation.Gallery = true;
 
         return await repoGen.UpsertItemAsync(validation);
+    }
+
+    private void GeneratePhotoSasTokens(ProfileModel profile)
+    {
+        var expiration = DateTimeOffset.UtcNow.AddHours(1);
+
+        profile.GenerateSasTokens(
+            storageHelper.GeneratePhotoToken(PhotoType.Face, profile.Gallery?.FaceId, expiration),
+            storageHelper.GeneratePhotoToken(PhotoType.Body, profile.Gallery?.BodyId, expiration)
+        );
     }
 }
