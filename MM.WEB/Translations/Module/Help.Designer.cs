@@ -97,6 +97,24 @@ namespace MM.WEB.Translations.Module {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Find answers to common questions about {0}, including getting started, compatibility, accounts, safety, privacy, and payments..
+        /// </summary>
+        public static string FaqDescription {
+            get {
+                return ResourceManager.GetString("FaqDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to FAQ.
+        /// </summary>
+        public static string FaqTitle {
+            get {
+                return ResourceManager.GetString("FaqTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Get the App.
         /// </summary>
         public static string GetTheApp {

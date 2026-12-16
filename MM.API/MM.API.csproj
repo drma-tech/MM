@@ -24,10 +24,10 @@
 		<Compile Remove="Functions\SignalRFunction.cs" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="AWSSDK.Rekognition" Version="4.1.0.5" />
+		<PackageReference Include="AWSSDK.Rekognition" Version="4.1.100" />
 		<PackageReference Include="Azure.Storage.Blobs" Version="12.30.2" />
 		<PackageReference Include="Clerk.BackendAPI" Version="3.0.0" />
-		<PackageReference Include="Meziantou.Analyzer" Version="3.0.350">
+		<PackageReference Include="Meziantou.Analyzer" Version="3.0.357">
 		  <PrivateAssets>all</PrivateAssets>
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>

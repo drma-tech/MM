@@ -129,6 +129,12 @@
   <data name="DarkMode" xml:space="preserve">
     <value>Dunkler Modus</value>
   </data>
+  <data name="FaqDescription" xml:space="preserve">
+    <value>Hier finden Sie Antworten auf häufige Fragen zu {0}, einschließlich Erste Schritte, Kompatibilität, Konten, Sicherheit, Datenschutz und Zahlungen.</value>
+  </data>
+  <data name="FaqTitle" xml:space="preserve">
+    <value>FAQ</value>
+  </data>
   <data name="GetTheApp" xml:space="preserve">
     <value>Holen Sie sich die App</value>
   </data>
