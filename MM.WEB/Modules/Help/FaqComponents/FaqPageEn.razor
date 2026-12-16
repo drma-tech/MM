@@ -14,7 +14,7 @@
         Create an account and provide accurate information when completing the profile steps currently available. Keeping your information up to date will help the platform provide more relevant features as they become available.
     </MudExpansionPanel>
     <MudExpansionPanel Text="Why can't I see matches or interact with other users yet?" HeaderClass="mud-secondary-text">
-        The platform is being introduced progressively. Account registration is currently the main available functionality while we build the initial community and continue developing the compatibility experience. Matchmaking and additional features will be introduced as the platform progresses.
+        The platform is being introduced progressively, and feature availability may change as development continues. Some features may not yet be available to every user or in every region. Check the options currently shown in your account for the features you can use.
     </MudExpansionPanel>
     <MudExpansionPanel Text="Who can use Modern Matchmaker?" HeaderClass="mud-secondary-text">
         Modern Matchmaker is intended for adults aged 18 or older. If the law where you live requires a higher minimum age, that higher age applies.
@@ -51,7 +51,7 @@
         </TitleContent>
     </MudExpansionPanel>
     <MudExpansionPanel Text="Why is identity verification required?" HeaderClass="mud-secondary-text">
-        Identity verification helps reduce fake accounts and support trust within the community. Verification is required before users can start or receive interactions. It may be performed by Didit and can involve an identity document and a liveness check. Verification confirms only the checks performed. It is not a criminal background check and does not guarantee a person's intentions, conduct, or safety.
+        Identity verification helps reduce fake accounts and support trust within the community. It is required before users can initiate or receive interactions and may be performed by Didit, an identity-verification service. The process may involve an identity document and a liveness check. Verification confirms only the checks performed. It is not a criminal background check and does not guarantee a person's intentions, conduct, or safety.
     </MudExpansionPanel>
     <MudExpansionPanel Text="What happens if I provide false information?" HeaderClass="mud-secondary-text">
         You are responsible for keeping your account and profile information accurate. Accounts that contain false or misleading information, impersonate others, or violate our Terms of Use may be restricted, suspended, or removed.
@@ -74,7 +74,7 @@
         </TitleContent>
     </MudExpansionPanel>
     <MudExpansionPanel Text="What should I do if I encounter suspicious or inappropriate behavior?" HeaderClass="mud-secondary-text">
-        Use the reporting or blocking controls when they are available in the platform. Reports may be assessed using automated tools and human moderation. Depending on the circumstances, we may take action under our Terms of Use, but we cannot guarantee a particular outcome or response time.
+        Use the reporting or blocking controls available in the platform. Reports may be assessed using automated tools and human moderation. Depending on the circumstances, we may take action under our Terms of Use, but we cannot guarantee a particular outcome or response time.
     </MudExpansionPanel>
     <MudExpansionPanel Text="Does identity verification mean that every user is safe?" HeaderClass="mud-secondary-text">
         No. Verification does not establish a user's intentions or guarantee their behavior. We do not conduct criminal background checks. Use caution when communicating with people, protect your personal information, and follow sensible precautions before meeting anyone in person.
@@ -94,22 +94,25 @@
         </TitleContent>
     </MudExpansionPanel>
     <MudExpansionPanel Text="What information does Modern Matchmaker collect?" HeaderClass="mud-secondary-text">
-        Depending on how you use the platform, we may process account details, profile information, preferences, photos, verification information, interactions, technical and diagnostic data, and support communications. Some profile fields may contain sensitive information, such as ethnicity, religion, or sexual orientation. Please review our Privacy Policy for details about the information we process and why.
+        Depending on how you use the platform, we may process account and authentication details, profile information, preferences, photos, identity-verification information, interactions, technical and diagnostic data, and support communications. Some profile fields may contain sensitive information, such as ethnicity, religion, or sexual orientation. Please review our Privacy Policy for details about the information we process and why.
     </MudExpansionPanel>
     <MudExpansionPanel Text="How is my information used?" HeaderClass="mud-secondary-text">
         We use information to operate accounts and profiles, provide compatibility features, verify identity and age, protect the platform, process purchases, provide support, and improve the service. Profile information may influence the details or compatibility results shown to other users, depending on the features and visibility settings.
     </MudExpansionPanel>
     <MudExpansionPanel Text="Can I download my account information?" HeaderClass="mud-secondary-text">
-        The Help Center provides an option to download certain account information in JSON format. This should not be treated as a complete copy of every item of information processed by the platform. For privacy requests, contact support.
+        You can contact support to request access to your personal information or ask about available ways to obtain a copy. Any export provided may not include every item of information processed by the platform. Your privacy rights depend on your location and applicable law.
     </MudExpansionPanel>
     <MudExpansionPanel Text="How can I request account deletion?" HeaderClass="mud-secondary-text">
-        You can request account deletion through the Account section of the Help Center or by contacting support@modern-matchmaker.com. We may retain limited information when necessary for legal compliance, security, fraud prevention, disputes, or other purposes permitted by law. Backup copies may remain until they are overwritten in the ordinary backup cycle.
+        You can request account deletion through the account or privacy features made available to you, or by contacting support@modern-matchmaker.com. We may retain limited information when necessary to meet legal obligations, protect users and the service, prevent fraud, resolve disputes, or for other purposes permitted by law. Information held by third-party providers may be subject to their own retention policies.
     </MudExpansionPanel>
     <MudExpansionPanel Text="Does deleting my account cancel my subscription?" HeaderClass="mud-secondary-text">
-        No. Account deletion and subscription cancellation are separate. Cancel directly with the provider or platform through which you purchased the subscription, such as Stripe or Apple, to prevent future renewal charges.
+        No. Account deletion and subscription cancellation are separate. Cancel directly with the provider or platform through which you purchased the subscription. Purchases made through Apple must be managed through your Apple account. Other purchases must be managed through the relevant checkout or billing provider. Deleting your account does not stop future subscription charges.
     </MudExpansionPanel>
     <MudExpansionPanel Text="How is my information protected?" HeaderClass="mud-secondary-text">
-        We use technical and organizational measures designed to protect personal information, including access controls and protections for data transmitted between your device and our services. No method of transmission or storage can be guaranteed to be completely secure. See our Privacy Policy for more information.
+        We take reasonable technical and organizational measures designed to protect personal information and limit access to it. For example, profile photos are stored in private storage and made available through temporary access links. No online service or method of storage can guarantee absolute security. See our Privacy Policy for more information.
+    </MudExpansionPanel>
+    <MudExpansionPanel Text="Which services help process my information?" HeaderClass="mud-secondary-text">
+        We use specialized providers to operate parts of the platform. Clerk provides account registration and sign-in; Didit performs identity verification; AWS Rekognition provides image analysis, including face detection, face comparison, and content-safety checks; HERE provides location services when you choose location detection; and Stripe or Apple may process payments, depending on how you purchase. We may also use Microsoft Clarity and Google Analytics for analytics, Sentry for error monitoring, UserJot for feedback, ZeptoMail for email delivery, and Google AdSense for advertising when enabled. Their roles and the information they may process are described in our Privacy Policy.
     </MudExpansionPanel>
 </MudExpansionPanels>
 
@@ -129,10 +132,10 @@
         Sparks are virtual credits used for designated features within Modern Matchmaker. They have no cash value, cannot be transferred to another user, and cannot be redeemed for money. Refunds are available only where stated at purchase or required by law.
     </MudExpansionPanel>
     <MudExpansionPanel Text="How are payments processed?" HeaderClass="mud-secondary-text">
-        Depending on the purchase option and platform, payments may be processed by Stripe or Apple. Payment credentials are handled by the relevant provider. We receive the transaction details needed to validate purchases and manage subscriptions, and we do not intentionally store full payment card numbers or security codes.
+        Depending on the purchase option and platform, payments may be processed by Stripe, a payment-processing service, or Apple, which handles purchases made through its app platform. The relevant provider handles the payment credentials submitted through its checkout or platform. We receive the transaction and subscription details needed to validate purchases, manage access, and provide support. We do not intentionally store full payment card numbers or security codes.
     </MudExpansionPanel>
     <MudExpansionPanel Text="How do I cancel my subscription?" HeaderClass="mud-secondary-text">
-        Cancel through the provider or platform you used to subscribe. For example, subscriptions purchased through Apple must be managed through your Apple account, while other purchases should be managed through the relevant checkout or billing service. Deleting your Modern Matchmaker account does not cancel a subscription.
+        Cancel through the provider or platform you used to subscribe. Subscriptions purchased through Apple must be managed through your Apple account. Other subscriptions must be managed through the relevant checkout or billing provider. Deleting your Modern Matchmaker account does not cancel a subscription or stop future billing.
     </MudExpansionPanel>
 </MudExpansionPanels>
 
