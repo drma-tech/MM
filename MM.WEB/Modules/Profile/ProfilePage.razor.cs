@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using MM.Common.Models.Profile;
 using MM.WEB.Api.Modules.Cosmos.Authenticated;
 
@@ -15,6 +16,8 @@ namespace MM.WEB.Modules.Profile
         private RenderControlState<ProfileModel?> ProfileState { get; } = new(new ProfileModel(null), obj => obj == null);
         private RenderControlState<FilterModel?> FilterState { get; } = new(null, obj => obj == null);
         private RenderControlState<SettingModel?> SettingState { get; } = new(null, obj => obj == null);
+
+        private bool? blockedCache;
 
         //private bool ValidationNetWorth => validation != null && validation.NetWorth;
         //private bool ValidationAnnualIncome => validation != null && validation.AnnualIncome;
@@ -64,6 +67,8 @@ namespace MM.WEB.Modules.Profile
 
         protected override async Task LoadAuthenticatedDataAsync(CancellationToken token)
         {
+            blockedCache = await JsRuntime.InvokeAsync<bool?>("eval", Cts.Token, "window.isAdBlocked");
+
             await ProfileApi.Get([ProfileState], token);
             await FilterApi.Get([FilterState], token);
             await SettingApi.Get([SettingState], token);

@@ -68,16 +68,25 @@
     </BodyFragment>
 </PageSectionComponent> *@
 
-<MudGrid Spacing="@CssHelper.SpaceSmall" Class="@CssHelper.Build().Small("mb")">
-    <MudItem xs="12" sm="6" md="4">
-        <ProfileStepsComponent Profile="@ProfileState.Instance" Filter="@FilterState.Instance" Setting="@SettingState.Instance"></ProfileStepsComponent>
-    </MudItem>
-    <MudItem xs="12" sm="6" md="8">
-        <ProfileSuggestionsComponent></ProfileSuggestionsComponent>
-        <ProfileLikesComponent></ProfileLikesComponent>
-        <ProfileMatchesComponent Profile="@ProfileState.Instance" Filter="FilterState.Instance"></ProfileMatchesComponent>
-    </MudItem>
-</MudGrid>
+@if (AppStateStatic.IsAuthenticated && blockedCache == true)
+{
+    <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Dense="true" Icon="@Icons.Material.Filled.Warning" Style="text-align: justify;">
+        @(Translations.Notification.AdBlockerDetected)
+    </MudAlert>
+}
+else
+{
+    <MudGrid Spacing="@CssHelper.SpaceSmall" Class="@CssHelper.Build().Small("mb")">
+        <MudItem xs="12" sm="6" md="4">
+            <ProfileStepsComponent Profile="@ProfileState.Instance" Filter="@FilterState.Instance" Setting="@SettingState.Instance"></ProfileStepsComponent>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="8">
+            <ProfileSuggestionsComponent></ProfileSuggestionsComponent>
+            <ProfileLikesComponent></ProfileLikesComponent>
+            <ProfileMatchesComponent Profile="@ProfileState.Instance" Filter="FilterState.Instance"></ProfileMatchesComponent>
+        </MudItem>
+    </MudGrid>
+}
 
 <style>
     .mud-stepper .mud-stepper-nav.mud-stepper-nav-scrollable .mud-step {
