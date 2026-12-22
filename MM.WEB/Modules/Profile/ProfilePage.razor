@@ -14,60 +14,6 @@
 
 <PageSectionComponent IsPageHeader="true" Title="@Translations.Title.Profile" Description="@Translations.Description.Profile"></PageSectionComponent>
 
-@if (!Printscreen)
-{
-    if (!AppStateStatic.IsAuthenticated)
-    {
-        <MudPaper Class="@CssHelper.Build().Medium("pa").Large("mb").Raw("mud-theme-primary")" Outlined="true" Style="text-align: center;">
-            <MudText Typo="Typo.h4" Align="Align.Center" Class="my-3">
-                @Translations.Module.Profile.HeroCall
-            </MudText>
-            <MudButton Variant="Variant.Filled" Color="Color.Secondary" OnClick="Login" Class="my-4">
-                @Translations.Module.Profile.HeroButton
-            </MudButton>
-            <MudText Typo="Typo.body1" Align="Align.Center" Class="my-3 d-block">
-                @Translations.Module.Profile.HeroNote
-            </MudText>
-        </MudPaper>
-    }
-    else
-    {
-        <MudPaper Class="@CssHelper.Build().Medium("pa").Large("mb")" Outlined="true" Style="text-align: center; padding-bottom: 12px !important;">
-            <AskReviewComponent ActionColor="Color.Default">
-                <CustomHeader>
-                    <MudAlert Variant="Variant.Outlined" Severity="MudBlazor.Severity.Warning" Dense="true" Class="mb-3" Style="text-align: center;">
-                        @Translations.Module.Profile.HelpUsUnlock
-                    </MudAlert>
-                </CustomHeader>
-            </AskReviewComponent>
-        </MudPaper>
-    }
-}
-
-@* <PageSectionComponent Title="@Translations.Module.Profile.LatestUsersRegion.CustomFormat(CountryEnum?.GetFieldSettings()?.Name ?? "Unknown")" CustomBodyClass="mb-12">
-    <BodyFragment>
-        <RenderControl State="LastUsersActions" LoadingHeight="130px">
-            <Slider List="LastUsers?.Items ?? []" Context="item">
-                <div style="@($"width: {(AppStateStatic.IsMobile ? "110" : "130")}px; position: relative;")">
-                    <MudChip T="string" Color="Color.Primary" Label="true" Style="padding: 0.2rem; position: absolute; top: 0; left: 0; height: auto; z-index: 1; white-space: break-spaces;" Size="Size.Small">
-                        @(item.Nickname ?? "no profile")
-                    </MudChip>
-                    @if (item.State.NotEmpty())
-                    {
-                        <MudChip T="string" Color="Color.Tertiary" Label="true" Style="padding: 0.2rem; position: absolute; top: 25px; left: 0; height: auto; z-index: 1; white-space: break-spaces;" Size="Size.Small">
-                            @(item.State)
-                        </MudChip>
-                    }
-                    <MudIconButton Icon="@Icons.Material.Filled.RemoveRedEye" Color="Color.Secondary" Variant="Variant.Filled"
-                                   Style="position: absolute; bottom: 10px; right: 10px; z-index: 1;" Size="Size.Small" Disabled="@item.Nickname.Empty()"
-                                   OnClick="@(async () => await DialogService!.OpenPopupProfile(MM.Shared.Enums.Origin.Highlight, AppStateStatic.UserId, item.Id, null, true))"></MudIconButton>
-                    <MudImage Src="images/no-face-photo.webp" Fluid="true" ObjectFit="ObjectFit.Contain" Style="vertical-align: bottom;"></MudImage>
-                </div>
-            </Slider>
-        </RenderControl>
-    </BodyFragment>
-</PageSectionComponent> *@
-
 @if (blockedCache.HasValue && blockedCache == true)
 {
     <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Dense="true" Icon="@Icons.Material.Filled.Warning" Style="text-align: justify;">
@@ -76,6 +22,60 @@
 }
 else
 {
+    @if (!Printscreen)
+    {
+        if (!AppStateStatic.IsAuthenticated)
+        {
+            <MudPaper Class="@CssHelper.Build().Medium("pa").Large("mb").Raw("mud-theme-primary")" Outlined="true" Style="text-align: center;">
+                <MudText Typo="Typo.h4" Align="Align.Center" Class="my-3">
+                    @Translations.Module.Profile.HeroCall
+                </MudText>
+                <MudButton Variant="Variant.Filled" Color="Color.Secondary" OnClick="Login" Class="my-4">
+                    @Translations.Module.Profile.HeroButton
+                </MudButton>
+                <MudText Typo="Typo.body1" Align="Align.Center" Class="my-3 d-block">
+                    @Translations.Module.Profile.HeroNote
+                </MudText>
+            </MudPaper>
+        }
+        else
+        {
+            <MudPaper Class="@CssHelper.Build().Medium("pa").Large("mb")" Outlined="true" Style="text-align: center; padding-bottom: 12px !important;">
+                <AskReviewComponent ActionColor="Color.Default">
+                    <CustomHeader>
+                        <MudAlert Variant="Variant.Outlined" Severity="MudBlazor.Severity.Warning" Dense="true" Class="mb-3" Style="text-align: center;">
+                            @Translations.Module.Profile.HelpUsUnlock
+                        </MudAlert>
+                    </CustomHeader>
+                </AskReviewComponent>
+            </MudPaper>
+        }
+    }
+
+    @* <PageSectionComponent Title="@Translations.Module.Profile.LatestUsersRegion.CustomFormat(CountryEnum?.GetFieldSettings()?.Name ?? "Unknown")" CustomBodyClass="mb-12">
+        <BodyFragment>
+            <RenderControl State="LastUsersActions" LoadingHeight="130px">
+                <Slider List="LastUsers?.Items ?? []" Context="item">
+                    <div style="@($"width: {(AppStateStatic.IsMobile ? "110" : "130")}px; position: relative;")">
+                        <MudChip T="string" Color="Color.Primary" Label="true" Style="padding: 0.2rem; position: absolute; top: 0; left: 0; height: auto; z-index: 1; white-space: break-spaces;" Size="Size.Small">
+                            @(item.Nickname ?? "no profile")
+                        </MudChip>
+                        @if (item.State.NotEmpty())
+                        {
+                            <MudChip T="string" Color="Color.Tertiary" Label="true" Style="padding: 0.2rem; position: absolute; top: 25px; left: 0; height: auto; z-index: 1; white-space: break-spaces;" Size="Size.Small">
+                                @(item.State)
+                            </MudChip>
+                        }
+                        <MudIconButton Icon="@Icons.Material.Filled.RemoveRedEye" Color="Color.Secondary" Variant="Variant.Filled"
+                                       Style="position: absolute; bottom: 10px; right: 10px; z-index: 1;" Size="Size.Small" Disabled="@item.Nickname.Empty()"
+                                       OnClick="@(async () => await DialogService!.OpenPopupProfile(MM.Shared.Enums.Origin.Highlight, AppStateStatic.UserId, item.Id, null, true))"></MudIconButton>
+                        <MudImage Src="images/no-face-photo.webp" Fluid="true" ObjectFit="ObjectFit.Contain" Style="vertical-align: bottom;"></MudImage>
+                    </div>
+                </Slider>
+            </RenderControl>
+        </BodyFragment>
+    </PageSectionComponent> *@
+
     <MudGrid Spacing="@CssHelper.SpaceSmall" Class="@CssHelper.Build().Small("mb")">
         <MudItem xs="12" sm="6" md="4">
             <ProfileStepsComponent Profile="@ProfileState.Instance" Filter="@FilterState.Instance" Setting="@SettingState.Instance"></ProfileStepsComponent>
