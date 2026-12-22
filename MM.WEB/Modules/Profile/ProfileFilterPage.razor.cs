@@ -9,7 +9,7 @@ namespace MM.WEB.Modules.Profile
     {
         private ProfileModel? Profile { get; set; }
         private FilterModel? Filter { get; set; }
-        public RenderControlState<FilterModel?> State { get; set; } = new(null, obj => obj == null);
+        public RenderControlState<FilterModel?> State { get; set; } = new(initialValue: null, obj => obj == null);
         private MudDialog? MudDialog { get; set; }
 
         private Category? Tab { get; set; }
@@ -21,7 +21,7 @@ namespace MM.WEB.Modules.Profile
         {
             IsDirty = true;
 
-            if (FilterValidation.GetTotalFilters(Filter, null) > FilterValidation.MaximumFilters)
+            if (FilterValidation.GetTotalFilters(Filter, tab: null) > FilterValidation.MaximumFilters)
             {
                 ShowWarning(Translations.Module.Profile.ProfileFilterWarning.CustomFormat(FilterValidation.MaximumFilters)).FireAndForget();
             }

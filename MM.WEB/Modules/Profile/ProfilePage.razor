@@ -68,7 +68,7 @@
     </BodyFragment>
 </PageSectionComponent> *@
 
-@if (blockedCache == true)
+@if (blockedCache.HasValue && blockedCache == true)
 {
     <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Dense="true" Icon="@Icons.Material.Filled.Warning" Style="text-align: justify;">
         @(Translations.Notification.AdBlockerDetected)

@@ -13,9 +13,9 @@ namespace MM.WEB.Modules.Profile
         //public LastRegionUsers? LastUsers { get; set; }
         //private Country? CountryEnum;
 
-        private RenderControlState<ProfileModel?> ProfileState { get; } = new(new ProfileModel(null), obj => obj == null);
-        private RenderControlState<FilterModel?> FilterState { get; } = new(null, obj => obj == null);
-        private RenderControlState<SettingModel?> SettingState { get; } = new(null, obj => obj == null);
+        private RenderControlState<ProfileModel?> ProfileState { get; } = new(new ProfileModel(id: null), obj => obj == null);
+        private RenderControlState<FilterModel?> FilterState { get; } = new(initialValue: null, obj => obj == null);
+        private RenderControlState<SettingModel?> SettingState { get; } = new(initialValue: null, obj => obj == null);
 
         private bool? blockedCache;
 
@@ -67,11 +67,16 @@ namespace MM.WEB.Modules.Profile
 
         protected override async Task LoadAuthenticatedDataAsync(CancellationToken token)
         {
-            blockedCache = await JsRuntime.InvokeAsync<bool?>("eval", Cts.Token, "window.isAdBlocked");
-
             await ProfileApi.Get([ProfileState], token);
             await FilterApi.Get([FilterState], token);
             await SettingApi.Get([SettingState], token);
+        }
+
+        protected override async Task<bool> LoadInteropDataAsync(IJSRuntime JsRuntime)
+        {
+            blockedCache = await JsRuntime.InvokeAsync<bool?>("eval", Cts.Token, "window.isAdBlocked");
+
+            return true;
         }
 
         private async Task Login()

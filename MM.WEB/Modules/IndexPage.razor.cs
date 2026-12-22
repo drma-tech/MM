@@ -14,7 +14,7 @@ namespace MM.WEB.Modules
 
         public SumUsers? SumUsers { get; set; }
 
-        private RenderControlState<LastUsersCache?> LastUsersState { get; } = new(null, obj => obj?.Data == null || obj.Data.Items.Empty());
+        private RenderControlState<LastUsersCache?> LastUsersState { get; } = new(initialValue: null, obj => obj?.Data == null || obj.Data.Items.Empty());
 
         protected override async Task LoadStaticDataAsync()
         {

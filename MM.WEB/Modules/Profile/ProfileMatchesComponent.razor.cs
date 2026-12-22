@@ -10,7 +10,7 @@ namespace MM.WEB.Modules.Profile
         [Parameter] public ProfileModel? Profile { get; set; }
         [Parameter] public FilterModel? Filter { get; set; }
 
-        private RenderControlState<MyMatchesModel?> MatchesState { get; } = new(null, obj => obj == null || obj.Items.Empty());
+        private RenderControlState<MyMatchesModel?> MatchesState { get; } = new(initialValue: null, obj => obj == null || obj.Items.Empty());
         private HashSet<ProfileModel> fakeProfiles { get; set; } = [];
 
         protected override IReadOnlyList<string> GetParameterKey()

@@ -3,7 +3,7 @@ using MM.WEB.Api.Core;
 
 namespace MM.WEB.Api.Modules.Cosmos.Authenticated;
 
-public class MapApi(IHttpClientFactory http) : ApiCosmos<HereJson>(http, ApiType.Anonymous, null, [], ApiContext.Default.HereJson)
+public class MapApi(IHttpClientFactory http) : ApiCosmos<HereJson>(http, ApiType.Anonymous, key: null, [], ApiContext.Default.HereJson)
 {
     public async Task<HereJson?> GetLocationHere(double Latitude, double Longitude, CancellationToken cancellationToken)
     {

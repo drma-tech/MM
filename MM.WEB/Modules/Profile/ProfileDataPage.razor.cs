@@ -16,7 +16,7 @@ public partial class ProfileDataPage : PageCore<ProfileDataPage>
     [Inject] protected MapApi MapApi { get; set; } = default!;
 
     private ProfileModel? Profile { get; set; }
-    public RenderControlState<ProfileModel?> State { get; set; } = new(null, obj => obj == null);
+    public RenderControlState<ProfileModel?> State { get; set; } = new(initialValue: null, obj => obj == null);
 
     private MudDialog? MudDialog { get; set; }
 

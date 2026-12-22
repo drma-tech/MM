@@ -25,11 +25,11 @@ namespace MM.WEB.Modules.Profile
         private ProfileModel? user;
         private FilterModel? filter;
         [Parameter] public ProfileModel? View { get; set; }
-        public RenderControlState<ProfileModel?> State { get; set; } = new(null, obj => obj == null);
+        public RenderControlState<ProfileModel?> State { get; set; } = new(initialValue: null, obj => obj == null);
 
         private IReadOnlyCollection<AffinityVM> affinities = [];
         private InteractionModel? interaction;
-        public RenderControlState<InteractionModel?> EventState { get; set; } = new(null, obj => false);
+        public RenderControlState<InteractionModel?> EventState { get; set; } = new(initialValue: null, obj => false);
 
         private string[] imageDataUriGallery = [];
 

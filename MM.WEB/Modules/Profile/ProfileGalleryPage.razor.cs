@@ -9,7 +9,7 @@ namespace MM.WEB.Modules.Profile
     public partial class ProfileGalleryPage
     {
         private ProfileModel? _profile = new(AppStateStatic.UserId);
-        public RenderControlState<ProfileModel?> ProfileState { get; set; } = new(null, obj => obj == null);
+        public RenderControlState<ProfileModel?> ProfileState { get; set; } = new(initialValue: null, obj => obj == null);
 
         private MudDialog? MudDialog { get; set; }
 

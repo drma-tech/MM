@@ -5,7 +5,7 @@ namespace MM.WEB.Modules.Profile
     public partial class ProfileSettingPage
     {
         private SettingModel? Setting { get; set; }
-        private RenderControlState<SettingModel?> State { get; set; } = new(null, obj => obj == null);
+        private RenderControlState<SettingModel?> State { get; set; } = new(initialValue: null, obj => obj == null);
 
         protected override async Task LoadAuthenticatedDataAsync(CancellationToken token)
         {

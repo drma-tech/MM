@@ -5,7 +5,7 @@ using static MM.Common.Core.Helper.ImageHelper;
 
 namespace MM.WEB.Api;
 
-public class StorageApi(IHttpClientFactory factory) : ApiCosmos<ProfileModel>(factory, ApiType.Authenticated, null, ["profile", "profile-validation"], ApiContext.Default.ProfileModel)
+public class StorageApi(IHttpClientFactory factory) : ApiCosmos<ProfileModel>(factory, ApiType.Authenticated, key: null, ["profile", "profile-validation"], ApiContext.Default.ProfileModel)
 {
     public async Task<ProfileModel?> UploadPhoto(PhotoRequest request, CancellationToken cancellationToken)
     {

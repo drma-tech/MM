@@ -5,7 +5,7 @@ namespace MM.WEB.Modules.Profile
     public partial class ValidationsPage
     {
         private ValidationModel? Validation { get; set; }
-        public RenderControlState<ValidationModel?> State { get; set; } = new(null, obj => obj == null);
+        public RenderControlState<ValidationModel?> State { get; set; } = new(initialValue: null, obj => obj == null);
 
         protected override async Task LoadAuthenticatedDataAsync(CancellationToken token)
         {
