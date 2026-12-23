@@ -14,7 +14,7 @@
 
 <PageSectionComponent IsPageHeader="true" Title="@Translations.Title.Profile" Description="@Translations.Description.Profile"></PageSectionComponent>
 
-@if (blockedCache.HasValue && blockedCache == true)
+@if (AppStateStatic.IsAuthenticated && blockedCache.HasValue && blockedCache == true)
 {
     <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Dense="true" Icon="@Icons.Material.Filled.Warning" Style="text-align: justify;">
         @(Translations.Notification.AdBlockerDetected)
